@@ -44,7 +44,8 @@ El día del lanzamiento, **fija** en el perfil las piezas 03, 02 y 01. Los viern
 | 9–12 s | Billetera, cuentas (*wallet bills budget*) | **Gastamos como si Dios no opinara.** | y gastamos como si Dios no tuviera nada que decir. |
 | 12–18 s | Biblia abierta, luz natural (*open bible sunlight*) | **Pero la fe no es un área más de tu vida. Es el lente para mirarlas todas.** | Pero la fe no es un área más. Es el lente para mirarlas todas. |
 | 18–24 s | Montaje rápido: oficina, hogar, aula, joven, Biblia, monedas | **Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas** | Seis áreas, un solo centro. |
-| 24–30 s | Amanecer (*sunrise landscape*) | **Colosenses 3:17** · **Síguenos: una idea, un texto y un paso cada semana.** | Bienvenido a Vida Integral. |
+| 24–27 s | Amanecer (*sunrise landscape*) | **“…hacedlo todo en el nombre del Señor Jesús…” · Colosenses 3:17** | Hazlo todo en el nombre de Jesús. |
+| 27–30 s | Amanecer, plano abierto | **Síguenos: una idea, un texto y un paso cada semana.** | Bienvenido a Vida Integral. |
 
 **Caption:**
 ```

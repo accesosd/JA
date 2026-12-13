@@ -29,3 +29,6 @@
 | Fecha (UTC) | Pieza | Tipo | Enlace |
 |---|---|---|---|
 | 2026-12-13 07:39 | 03 · Post de bienvenida (prueba pedida por el dueño) | Imagen | https://www.instagram.com/p/Dg4XOiPDm6B/ |
+| 2026-12-13 07:48 | 03 · Post de bienvenida corregido (sin "adventista") | Imagen | https://www.instagram.com/p/Dg4YMMtDMKq/ |
+
+> La publicación del 07:39 (Dg4XOiPDm6B) fue borrada por el dueño desde la app (13 dic 2026).

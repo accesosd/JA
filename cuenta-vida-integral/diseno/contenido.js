@@ -1,0 +1,86 @@
+// Contenido de las piezas diseñadas. Cambia BRAND/HANDLE para renombrar la cuenta.
+// Versículos: Reina-Valera 1960. Verifícalos antes de publicar.
+
+const BRAND = 'Vida Integral';
+const HANDLE = '@vidaintegral.7';
+
+const PILARES = {
+  liderazgo:      { nombre: 'Liderazgo',      color: '#1F3A5F', icono: 'brujula' },
+  familia:        { nombre: 'Familia',        color: '#B5573B', icono: 'casa' },
+  jovenes:        { nombre: 'Jóvenes',        color: '#C98F12', icono: 'chispa' },
+  educacion:      { nombre: 'Educación',      color: '#3E7D5A', icono: 'libro' },
+  espiritualidad: { nombre: 'Espiritualidad', color: '#7A5C2E', icono: 'sol' },
+  finanzas:       { nombre: 'Finanzas',       color: '#2E4A4F', icono: 'semilla' },
+  cosmovision:    { nombre: 'Cosmovisión',    color: '#1E252B', icono: 'anillo' },
+};
+
+const V = {
+  col317:  ['Y todo lo que hacéis, sea de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios Padre por medio de él.', 'Colosenses 3:17'],
+  sal241:  ['De Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.', 'Salmo 24:1'],
+  luc1610: ['El que es fiel en lo muy poco, también en lo más es fiel.', 'Lucas 16:10'],
+  deu667:  ['Y estas palabras que yo te mando hoy, estarán sobre tu corazón; y las repetirás a tus hijos, y hablarás de ellas estando en tu casa, y andando por el camino, y al acostarte, y cuando te levantes.', 'Deuteronomio 6:6-7'],
+};
+
+// Tipos de lámina: portada, punto, verso, paso, cta, lista
+const PIEZAS = [
+  {
+    id: '02-carrusel-manifiesto', pilar: 'cosmovision', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'Tu vida no tiene 6 compartimentos.', sub: 'Tiene un centro.' },
+      { t: 'punto', titulo: 'Solemos vivir así:', texto: 'Fe el sábado. Todo lo demás, el resto de la semana. Y luego nos preguntamos por qué la vida se siente fragmentada.' },
+      { t: 'punto', pilar: 'liderazgo', titulo: 'Liderar es servir.', texto: 'El modelo no es el jefe que manda, sino el Maestro que lava los pies.', ref: 'Marcos 10:45' },
+      { t: 'punto', pilar: 'familia', titulo: 'El hogar es la primera escuela.', texto: 'La fe se aprende en la mesa, en el camino y antes de dormir.', ref: 'Deuteronomio 6:6-7' },
+      { t: 'punto', pilar: 'jovenes', titulo: 'Tu identidad viene de Dios.', texto: 'No de tus notas, tus likes ni tu rendimiento.', ref: 'Jeremías 1:5' },
+      { t: 'punto', pilar: 'educacion', titulo: 'Educar es formar a la persona completa.', texto: 'Mente, cuerpo, espíritu y relaciones: así creció Jesús.', ref: 'Lucas 2:52' },
+      { t: 'punto', pilar: 'finanzas', titulo: 'No eres dueño: eres administrador.', texto: 'Todo lo que tienes te fue confiado.', ref: 'Salmo 24:1' },
+      { t: 'punto', pilar: 'espiritualidad', titulo: 'El sábado nos recuerda a quién pertenecemos.', texto: 'Un día a la semana para detenernos y recordar quién nos creó.', ref: 'Éxodo 20:8-11' },
+      { t: 'verso', v: V.col317 },
+      { t: 'cta', titulo: 'Seis áreas.\nUn solo centro.', texto: 'Cada semana: una idea, un texto bíblico y un paso concreto.' },
+    ],
+  },
+  {
+    id: '03-post-bienvenida', pilar: 'cosmovision', formato: 'post',
+    laminas: [{ t: 'bienvenida' }],
+  },
+  {
+    id: '04-carrusel-finanzas-no-eres-dueno', pilar: 'finanzas', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'No eres dueño de tu dinero.', sub: '(Y es una buena noticia.)' },
+      { t: 'punto', titulo: 'La pregunta no es cuánto tienes.', texto: 'La pregunta es: ¿de quién es?' },
+      { t: 'verso', v: V.sal241 },
+      { t: 'punto', n: '1', titulo: 'Te quita presión.', texto: 'Tu valor no depende de lo que acumulas. Dios es el dueño; tú eres el administrador.' },
+      { t: 'punto', n: '2', titulo: 'Ordena tus decisiones.', texto: 'Primero honro a Dios, luego planifico, después gasto.', ref: 'Proverbios 3:9' },
+      { t: 'punto', n: '3', titulo: 'Te vuelve generoso.', texto: 'Si nada es realmente mío, compartir deja de sentirse como una pérdida.' },
+      { t: 'punto', n: '4', titulo: 'Te hace responsable.', texto: 'Un administrador rinde cuentas: presupuesto, ahorro y nada de deudas innecesarias.' },
+      { t: 'verso', v: V.luc1610 },
+      { t: 'paso', texto: 'Durante 7 días anota todo lo que gastas. Arriba de la hoja escribe: “Esto no es mío, me fue confiado.”' },
+      { t: 'cta', titulo: '¿Quién necesita leer esto?', texto: 'Envíaselo y guárdalo para tu próximo presupuesto.' },
+    ],
+  },
+  {
+    id: '08-carrusel-familia-culto-10-min', pilar: 'familia', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'Culto familiar en 10 minutos.', sub: 'Para familias ocupadas (o sea, todas).' },
+      { t: 'punto', titulo: '¿Por qué tan corto?', texto: 'Porque un hábito de 10 minutos que se cumple vale más que uno de una hora que nunca llega.' },
+      { t: 'punto', n: '0–2′', titulo: 'Cantar', texto: 'Una sola canción. Que la elija un niño.' },
+      { t: 'punto', n: '2–5′', titulo: 'Leer', texto: 'Un pasaje corto. Los Evangelios o Proverbios son un buen comienzo.' },
+      { t: 'punto', n: '5–7′', titulo: 'Conversar', texto: 'Una sola pregunta: ¿qué nos enseña esto para hoy?' },
+      { t: 'punto', n: '7–10′', titulo: 'Orar', texto: 'Cada uno ora por algo concreto: una persona, un problema, una gratitud.' },
+      { t: 'verso', v: V.deu667 },
+      { t: 'paso', texto: 'Elige una hora fija (después de la cena funciona bien) y hazlo 3 noches esta semana. Sin culpa si fallas una.' },
+      { t: 'cta', titulo: 'Guárdalo para esta noche.', texto: 'Y compártelo con otra familia que lo necesite.' },
+    ],
+  },
+];
+
+// Portadas de reels (1080×1920). El guion completo está en ../contenido-semanas-1-2.md
+const REELS = [
+  { id: '01-reel-lanzamiento',            pilar: 'cosmovision',    titulo: 'Tu fe no es un área más de tu vida.' },
+  { id: '05-reel-jovenes-identidad',      pilar: 'jovenes',        titulo: 'Tu identidad no es tu rendimiento.' },
+  { id: '06-reel-sabado-cita',            pilar: 'espiritualidad', titulo: 'El sábado no es una regla. Es una cita.' },
+  { id: '07-reel-lider-de-servicio',      pilar: 'liderazgo',      titulo: '5 señales de un líder de servicio.' },
+  { id: '09-reel-que-estudiar',           pilar: 'jovenes',        titulo: '¿No sabes qué estudiar? Hazte 3 preguntas.' },
+  { id: '10-reel-orar-sin-sentir',        pilar: 'espiritualidad', titulo: 'Cómo orar cuando no sientes nada.' },
+];
+
+module.exports = { BRAND, HANDLE, PILARES, PIEZAS, REELS };

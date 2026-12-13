@@ -1,0 +1,2 @@
+Fraunces (Undercase Type) — SIL Open Font License 1.1, vía Google Fonts.
+Inter (Rasmus Andersson) — SIL Open Font License 1.1 (se usa la instalada en el sistema; descárgala de Google Fonts si no la tienes).

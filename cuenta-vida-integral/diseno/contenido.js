@@ -19,6 +19,8 @@ const V = {
   col317:  ['Y todo lo que hacéis, sea de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios Padre por medio de él.', 'Colosenses 3:17'],
   sal241:  ['De Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.', 'Salmo 24:1'],
   luc1610: ['El que es fiel en lo muy poco, también en lo más es fiel.', 'Lucas 16:10'],
+  mal310:  ['Traed todos los diezmos al alfolí y haya alimento en mi casa; y probadme ahora en esto, dice Jehová de los ejércitos, si no os abriré las ventanas de los cielos, y derramaré sobre vosotros bendición hasta que sobreabunde.', 'Malaquías 3:10'],
+  ex208:   ['Acuérdate del día de reposo para santificarlo.', 'Éxodo 20:8'],
   deu667:  ['Y estas palabras que yo te mando hoy, estarán sobre tu corazón; y las repetirás a tus hijos, y hablarás de ellas estando en tu casa, y andando por el camino, y al acostarte, y cuando te levantes.', 'Deuteronomio 6:6-7'],
 };
 
@@ -72,6 +74,36 @@ const PIEZAS = [
       { t: 'cta', titulo: 'Guárdalo para esta noche.', texto: 'Y compártelo con otra familia que lo necesite.' },
     ],
   },
+  {
+    id: '12-carrusel-finanzas-diezmo', pilar: 'finanzas', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'Diezmo: qué es y por qué se da primero.', sub: 'Sin rodeos.' },
+      { t: 'punto', titulo: '¿Qué es?', texto: 'La palabra lo dice todo: diezmo significa “la décima parte” de lo que recibes.' },
+      { t: 'punto', titulo: 'No empezó con Moisés.', texto: 'Abraham ya lo dio siglos antes de la ley.', ref: 'Génesis 14:20' },
+      { t: 'punto', n: '1', titulo: 'Reconoce al dueño.', texto: 'Devolver el diezmo es decir: todo es de Dios, yo solo administro.', ref: 'Salmo 24:1' },
+      { t: 'punto', n: '2', titulo: 'Va primero, no lo que sobra.', texto: 'Las primicias son lo primero de la cosecha, no lo último.', ref: 'Proverbios 3:9' },
+      { t: 'punto', n: '3', titulo: 'Es un acto de confianza.', texto: 'Es la única vez que Dios mismo dice: “probadme”.' },
+      { t: 'verso', v: V.mal310 },
+      { t: 'punto', titulo: '¿Y si no me alcanza?', texto: 'Empieza por ordenar tus gastos. La fidelidad se aprende en lo poco.', ref: 'Lucas 16:10' },
+      { t: 'paso', texto: 'Esta semana, cuando recibas un ingreso, separa primero el 10 % antes de pagar cualquier otra cosa.' },
+      { t: 'cta', titulo: '¿Tienes preguntas sobre el diezmo?', texto: 'Déjalas en los comentarios: responderemos las más repetidas.' },
+    ],
+  },
+  {
+    id: '14-carrusel-sabado-en-familia', pilar: 'espiritualidad', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: '7 ideas para una tarde de sábado en familia.', sub: 'Sin pantallas y sin aburrirse.' },
+      { t: 'punto', n: '1', titulo: 'Caminata en la naturaleza.', texto: 'Reto: encontrar 5 cosas creadas que nunca habían notado.' },
+      { t: 'punto', n: '2', titulo: 'Visitar a alguien que está solo.', texto: 'Un abuelo, un vecino enfermo, un amigo que pasa un mal momento.' },
+      { t: 'punto', n: '3', titulo: 'Historias bíblicas en voz alta.', texto: 'Y que los niños las actúen. Nadie las olvidará.' },
+      { t: 'punto', n: '4', titulo: 'Álbum de gratitud.', texto: 'Cada uno escribe o dibuja 3 cosas de la semana por las que agradece.' },
+      { t: 'punto', n: '5', titulo: 'Picnic y canto.', texto: 'Comida lista desde el viernes, un mantel y las canciones favoritas.' },
+      { t: 'punto', n: '6', titulo: 'Carta a un amigo.', texto: 'Escriban a mano una nota de ánimo y llévenla juntos.' },
+      { t: 'punto', n: '7', titulo: 'Ver juntos la puesta de sol.', texto: 'Despidan el día en silencio y terminen con una oración en familia.' },
+      { t: 'verso', v: V.ex208 },
+      { t: 'cta', titulo: 'Guárdalo para mañana.', texto: 'Y cuéntanos cuál van a probar. Feliz sábado.' },
+    ],
+  },
 ];
 
 // Portadas de reels (1080×1920). El guion completo está en ../contenido-semanas-1-2.md
@@ -82,6 +114,8 @@ const REELS = [
   { id: '07-reel-lider-de-servicio',      pilar: 'liderazgo',      titulo: '5 señales de un líder de servicio.' },
   { id: '09-reel-que-estudiar',           pilar: 'jovenes',        titulo: '¿No sabes qué estudiar? Hazte 3 preguntas.' },
   { id: '10-reel-orar-sin-sentir',        pilar: 'espiritualidad', titulo: 'Cómo orar cuando no sientes nada.' },
+  { id: '11-reel-educacion-crecer-4-dimensiones', pilar: 'educacion', titulo: 'Jesús también tuvo que crecer.' },
+  { id: '13-reel-jovenes-decir-no',       pilar: 'jovenes',        titulo: 'Cómo decir que no sin perder amigos.' },
 ];
 
 module.exports = { BRAND, HANDLE, NOMBRE_PERFIL, PILARES, PIEZAS, REELS };

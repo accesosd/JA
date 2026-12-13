@@ -12,11 +12,10 @@
 | Link en bio | Página de enlaces (Linktree/Beacons) con: canal de WhatsApp, guía gratuita (cuando exista), correo |
 
 ## Bio (elige una; máx. 150 caracteres)
-1. **Recomendada**
+1. **En uso** ✔
    ```
    Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas
    La vida entera desde la Biblia 📖
-   Una cosmovisión bíblica 👇
    ```
 2. ```
    Seis áreas, un solo centro.

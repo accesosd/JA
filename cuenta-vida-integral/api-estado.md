@@ -24,3 +24,8 @@
 - Nada se publica sin la aprobación del lote semanal.
 - Viernes: antes de la puesta de sol. Sábado: no se publica.
 - Comentarios: se responden solo los simples; oración delicada, críticas fuertes o señales de crisis se escalan.
+
+## Registro de publicaciones
+| Fecha (UTC) | Pieza | Tipo | Enlace |
+|---|---|---|---|
+| 2026-12-13 07:39 | 03 · Post de bienvenida (prueba pedida por el dueño) | Imagen | https://www.instagram.com/p/Dg4XOiPDm6B/ |

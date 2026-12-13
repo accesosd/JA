@@ -9,7 +9,7 @@ Instagram exige que la cuenta la cree su dueño: pide verificar un correo o tel�
 ## 2. Crear la cuenta (5 min)
 1. Instagram → *Crear cuenta nueva* (si ya tienes una personal: Perfil → nombre de usuario arriba → *Añadir cuenta* → *Crear cuenta nueva*).
 2. Usuario: `vidaintegral.7` (alternativas en `perfil.md`).
-3. Nombre: `Vida Integral · Cosmovisión cristiana`.
+3. Nombre: `Vida Integral | Cosmovisión`.
 4. Contraseña segura → verifica el correo.
 
 ## 3. Convertir en cuenta de creador (2 min)

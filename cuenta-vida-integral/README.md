@@ -14,7 +14,7 @@ Paquete de lanzamiento: liderazgo, familia, jóvenes, educación, espiritualidad
 | `../planes/lanzamiento-cuenta-cosmovision.md` | Estrategia completa a 90 días |
 
 ## Pasos para lanzar
-1. Revisa disponibilidad del usuario (@somosvidaintegral ✔ creada) y crea la cuenta como **Creador**.
+1. Revisa disponibilidad del usuario (@somos.vida.integral ✔ creada) y crea la cuenta como **Creador**.
 2. Sube la foto de perfil, la bio y el link; crea las 6 destacadas.
 3. Graba o descarga el b-roll de los 6 reels y edítalos en CapCut siguiendo los guiones.
 4. Programa las 10 piezas con Meta Business Suite (gratis) según el calendario.

@@ -1,4 +1,4 @@
-# Conectar @somosvidaintegral para que Claude la maneje
+# Conectar @somos.vida.integral para que Claude la maneje
 
 Claude no puede iniciar sesión en Instagram con tu usuario y contraseña (Instagram lo bloquea, y además es inseguro). La vía oficial es la **API de Instagram**: tú autorizas una vez y Claude puede publicar, leer y responder comentarios y ver estadísticas. La contraseña nunca se comparte.
 
@@ -16,7 +16,7 @@ Instagram → Configuración → *Tipo de cuenta y herramientas* → *Cambiar a 
 ## Paso 2. Crear la app en Meta (10 min, una sola vez)
 1. Entra a **developers.facebook.com** con tu Facebook o Instagram → *Mis apps* → **Crear app**.
 2. Nombre: `Vida Integral Publicador`. Caso de uso: el de **administrar mensajes y contenido de Instagram** (Instagram API). Tipo: *Negocio*.
-3. Dentro de la app: *Instagram* → **Configuración de la API con inicio de sesión de Instagram** → *Generar tokens de acceso* → **Agregar cuenta** → inicia sesión con **somosvidaintegral** y acepta los permisos:
+3. Dentro de la app: *Instagram* → **Configuración de la API con inicio de sesión de Instagram** → *Generar tokens de acceso* → **Agregar cuenta** → inicia sesión con **somos.vida.integral** y acepta los permisos:
    - `instagram_business_basic`
    - `instagram_business_content_publish`
    - `instagram_business_manage_comments`

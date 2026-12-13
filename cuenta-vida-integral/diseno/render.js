@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { BRAND, HANDLE, PILARES, PIEZAS, REELS } = require('./contenido');
+const { BRAND, HANDLE, NOMBRE_PERFIL, PILARES, PIEZAS, REELS } = require('./contenido');
 
 const OUT = path.join(__dirname, 'png');
 const CREAM = '#F3EDE3', INK = '#1E252B', MUTED = '#4A525A';
@@ -164,7 +164,7 @@ function vistaFeed(tiles) {
     <div style="padding:56px 48px 30px;display:flex;gap:48px;align-items:center">
       <img src="${dataUrl(path.join(OUT, 'perfil/foto-perfil.png'))}" style="width:190px;height:190px;border-radius:50%;border:1px solid #ddd">
       <div style="display:flex;gap:56px;font-size:30px;text-align:center"><div><b>10</b><br>publicaciones</div><div><b>0</b><br>seguidores</div><div><b>0</b><br>seguidos</div></div></div>
-    <div style="padding:0 48px 26px;font-size:28px;line-height:1.4"><b>${BRAND}</b><br><span style="color:#777">Creador digital</span><br>
+    <div style="padding:0 48px 26px;font-size:28px;line-height:1.4"><b>${NOMBRE_PERFIL}</b><br><span style="color:#777">Creador digital</span><br>
       Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas<br>La vida entera desde la Biblia.<br>Cosmovisión adventista del 7.º día ↓</div>
     <div style="padding:0 48px 30px;display:flex;gap:30px">${ORDEN_ANILLO.map((k) => `<div style="text-align:center;font-size:20px"><img src="${dataUrl(path.join(OUT, `destacadas/${k}.png`))}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;outline:2px solid #ccc"><br>${PILARES[k].nombre}</div>`).join('')}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${grid}</div>`);

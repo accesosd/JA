@@ -5,8 +5,8 @@
 ## Datos de la cuenta
 | Campo | Valor |
 |---|---|
-| Nombre visible | **Vida Integral \| Cosmovisión** (27 caracteres; el nombre visible también sale en las búsquedas: incluir "cosmovisión" ayuda) |
-| Usuario | **@somosvidaintegral** (cuenta creada) |
+| Nombre visible | **Somos Vida Integral** ✔ |
+| Usuario | **@somos.vida.integral** ✔ |
 | Tipo de cuenta | Profesional → Creador · Categoría: *Creador digital* (o *Educación*) |
 | Foto de perfil | `diseno/png/perfil/foto-perfil.png` |
 | Link en bio | Página de enlaces (Linktree/Beacons) con: canal de WhatsApp, guía gratuita (cuando exista), correo |

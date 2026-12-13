@@ -2,7 +2,8 @@
 // Versículos: Reina-Valera 1960. Verifícalos antes de publicar.
 
 const BRAND = 'Vida Integral';
-const HANDLE = '@somosvidaintegral';
+const HANDLE = '@somos.vida.integral';
+const NOMBRE_PERFIL = 'Somos Vida Integral';
 
 const PILARES = {
   liderazgo:      { nombre: 'Liderazgo',      color: '#1F3A5F', icono: 'brujula' },
@@ -83,4 +84,4 @@ const REELS = [
   { id: '10-reel-orar-sin-sentir',        pilar: 'espiritualidad', titulo: 'Cómo orar cuando no sientes nada.' },
 ];
 
-module.exports = { BRAND, HANDLE, PILARES, PIEZAS, REELS };
+module.exports = { BRAND, HANDLE, NOMBRE_PERFIL, PILARES, PIEZAS, REELS };

@@ -11,8 +11,14 @@
 | Verificado | 13 dic 2026: lectura OK; publicación OK (cuota de 100 publicaciones cada 24 h) |
 
 ## Pendiente
-- [ ] Repositorio público `vidaintegral-media` para alojar las imágenes que se publican (la API necesita un enlace público).
-- [ ] Foto de perfil y bio (la API no puede cambiarlas: se hacen desde Instagram).
+- [x] Repositorio público `accesosd/vidaintegral-media` (rama `main`) para alojar las imágenes.
+- [x] Foto de perfil.
+- [ ] Bio (la API no puede cambiarla: se hace desde Instagram).
+
+## Notas técnicas
+- La API solo acepta **JPEG** para imágenes: convertir los PNG con `ffmpeg -i in.png -q:v 2 out.jpg`.
+- Usar URLs fijadas al commit (`raw.githubusercontent.com/accesosd/vidaintegral-media/<sha>/...`): la rama tarda unos minutos en refrescar la caché.
+- Prueba del 13 dic 2026: contenedor creado desde el repositorio con estado `FINISHED`, sin publicar.
 
 ## Reglas de publicación
 - Nada se publica sin la aprobación del lote semanal.

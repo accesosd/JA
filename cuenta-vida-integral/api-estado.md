@@ -32,3 +32,4 @@
 | 2026-12-13 07:48 | 03 · Post de bienvenida corregido (sin "adventista") | Imagen | https://www.instagram.com/p/Dg4YMMtDMKq/ |
 
 > La publicación del 07:39 (Dg4XOiPDm6B) fue borrada por el dueño desde la app (13 dic 2026).
+| 2026-12-13 03:26 | prueba reel 01 con voz | contenedor 17875075833659446 FINISHED, sin publicar | — |

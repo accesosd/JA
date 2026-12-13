@@ -28,7 +28,7 @@ La fe no es un tema más: es el lente con el que se mira toda la vida. La cosmov
 ### Opciones de nombre (verifica disponibilidad en Instagram, y en TikTok y YouTube para usar el mismo)
 | Nombre | Usuario sugerido | Por qué funciona |
 |---|---|---|
-| **Vida Integral** | @vidaintegral.7 | Conecta con la visión holística adventista; amplio para los 6 temas |
+| **Vida Integral** | @somosvidaintegral | Conecta con la visión holística adventista; amplio para los 6 temas |
 | **Cosmovisión Viva** | @cosmovisionviva | Dice exactamente lo que es la cuenta |
 | **Propósito Eterno** | @propositoeterno | Emocional, amplio, fácil de recordar |
 | **Lente Bíblico** | @lentebiblico | "Miramos la vida desde la Biblia" |

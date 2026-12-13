@@ -2,7 +2,7 @@
 // Versículos: Reina-Valera 1960. Verifícalos antes de publicar.
 
 const BRAND = 'Vida Integral';
-const HANDLE = '@vidaintegral.7';
+const HANDLE = '@somosvidaintegral';
 
 const PILARES = {
   liderazgo:      { nombre: 'Liderazgo',      color: '#1F3A5F', icono: 'brujula' },

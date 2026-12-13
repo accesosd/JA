@@ -4,35 +4,43 @@
   "escenas": [
    {
     "dur": 3,
-    "texto": "Creemos en Dios el fin de semana…"
+    "texto": "Creemos en Dios el fin de semana…",
+    "voz": "Creemos en Dios el fin de semana…"
    },
    {
     "dur": 3,
-    "texto": "…pero el lunes lideramos como si Dios no opinara."
+    "texto": "…pero el lunes lideramos como si Dios no opinara.",
+    "voz": "…pero el lunes lideramos,"
    },
    {
     "dur": 3,
-    "texto": "Educamos como si Dios no opinara."
+    "texto": "Educamos como si Dios no opinara.",
+    "voz": "educamos,"
    },
    {
     "dur": 3,
-    "texto": "Gastamos como si Dios no opinara."
+    "texto": "Gastamos como si Dios no opinara.",
+    "voz": "y gastamos como si Dios no tuviera nada que decir."
    },
    {
     "dur": 6,
-    "texto": "Pero la fe no es un área más de tu vida. Es el lente para mirarlas todas."
+    "texto": "Pero la fe no es un área más de tu vida. Es el lente para mirarlas todas.",
+    "voz": "Pero la fe no es un área más. Es el lente para mirarlas todas."
    },
    {
     "dur": 6,
-    "texto": "Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas"
+    "texto": "Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas",
+    "voz": "Seis áreas, un solo centro."
    },
    {
     "dur": 3,
-    "texto": "“…hacedlo todo en el nombre del Señor Jesús…” · Colosenses 3:17"
+    "texto": "“…hacedlo todo en el nombre del Señor Jesús…” · Colosenses 3:17",
+    "voz": "Hazlo todo en el nombre de Jesús."
    },
    {
     "dur": 3,
-    "texto": "Síguenos: una idea, un texto y un paso cada semana."
+    "texto": "Síguenos: una idea, un texto y un paso cada semana.",
+    "voz": "Bienvenido a Vida Integral."
    }
   ]
  },

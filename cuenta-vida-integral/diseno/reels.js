@@ -48,6 +48,25 @@ function audio(dur, file) {
     '-af', `lowpass=f=1800,afade=t=in:d=1.5,afade=t=out:st=${dur - 2}:d=2`, '-c:a', 'aac', '-b:a', '128k', file]);
 }
 
+function mezclar(vozDir, durs, pad, out) {
+  // Coloca cada locución al inicio de su escena (+0,25 s) y baja la música bajo la voz (ducking).
+  const ins = [], filt = [];
+  let t = 0;
+  durs.forEach((d, i) => {
+    ins.push('-i', path.join(vozDir, `escena-${String(i).padStart(2, '0')}.wav`));
+    const ms = Math.round((t + 0.25) * 1000);
+    filt.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`);
+    t += d;
+  });
+  const vs = durs.map((_, i) => `[v${i}]`).join('');
+  filt.push(`${vs}amix=inputs=${durs.length}:normalize=0,volume=1.6,asplit=2[voz][sc]`);
+  filt.push(`[0:a]aformat=channel_layouts=stereo,volume=1.3[m]`);
+  filt.push(`[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck]`);
+  filt.push(`[duck][voz]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', pad, ...ins, '-filter_complex', filt.join(';'),
+    '-map', '[a]', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', out]);
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
@@ -60,25 +79,34 @@ function audio(dur, file) {
     const tmp = path.join(OUT, '_tmp', r.id);
     fs.rmSync(tmp, { recursive: true, force: true });
     fs.mkdirSync(tmp, { recursive: true });
+    // Narración con Piper (voces alternadas por reel); cada escena dura al menos lo que dura su voz.
+    execFileSync('python3', [path.join(__dirname, 'narrar.py'), num], { stdio: 'inherit' });
+    const vozDir = path.join(OUT, '_voz', num);
+    const vozDur = JSON.parse(fs.readFileSync(path.join(vozDir, 'duraciones.json'), 'utf8')).duraciones;
+    const durs = esc_.escenas.map((e, i) => Math.max(e.dur, Math.ceil((vozDur[i] + 0.25 + 0.6) * 10) / 10));
     const clips = [];
     for (let i = 0; i < esc_.escenas.length; i++) {
-      const e = esc_.escenas[i];
+      const e = { ...esc_.escenas[i], dur: durs[i] };
       const png = path.join(tmp, `${String(i).padStart(2, '0')}.png`);
       await page.setContent(cuadro(r.pilar, e.texto, i, esc_.escenas.length), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: png });
       const clip = png.replace('.png', '.mp4');
-      const frames = e.dur * 30;
+      const frames = Math.round(e.dur * 30);
       execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-loop', '1', '-i', png, '-t', String(e.dur),
         '-vf', `zoompan=z='1+0.04*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30,fade=t=in:d=0.35,fade=t=out:st=${e.dur - 0.35}:d=0.35`,
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-r', '30', clip]);
       clips.push(clip);
+      // Duración real del clip (ffmpeg redondea a cuadros): la mezcla de audio se alinea con ella.
+      durs[i] = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip]).toString());
     }
     const lista = path.join(tmp, 'lista.txt');
     fs.writeFileSync(lista, clips.map((c) => `file '${c}'`).join('\n'));
-    const dur = esc_.escenas.reduce((a, e) => a + e.dur, 0);
+    const dur = Math.round(durs.reduce((a, d) => a + d, 0) * 10) / 10;
+    const pad = path.join(tmp, 'pad.m4a');
+    audio(dur, pad);
     const wav = path.join(tmp, 'audio.m4a');
-    audio(dur, wav);
+    mezclar(vozDir, durs, pad, wav);
     const mp4 = path.join(OUT, `${r.id}.mp4`);
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-i', wav,
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'copy', '-shortest',
@@ -87,6 +115,7 @@ function audio(dur, file) {
   }
   await browser.close();
   fs.rmSync(path.join(OUT, '_tmp'), { recursive: true, force: true });
+  fs.rmSync(path.join(OUT, '_voz'), { recursive: true, force: true });
 })();
 // Uso: node reels.js        → todos
 //      node reels.js 01 05  → solo esos

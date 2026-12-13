@@ -38,7 +38,7 @@ El día del lanzamiento, **fija** en el perfil las piezas 03, 02 y 01. Los viern
 
 | Tiempo | B-roll (búsqueda) | Texto en pantalla | Voz en off (opcional) |
 |---|---|---|---|
-| 0–3 s | Persona caminando sola en la ciudad (*city walking alone*) | **Vamos a la iglesia el sábado…** | Vamos a la iglesia el sábado… |
+| 0–3 s | Persona caminando sola en la ciudad (*city walking alone*) | **Creemos en Dios el fin de semana…** | Creemos en Dios el fin de semana… |
 | 3–6 s | Manos en teclado, oficina (*office laptop hands*) | **…pero el lunes lideramos como si Dios no opinara.** | …pero el lunes lideramos, |
 | 6–9 s | Familia cenando, sin rostros (*family dinner table hands*) | **Educamos como si Dios no opinara.** | educamos, |
 | 9–12 s | Billetera, cuentas (*wallet bills budget*) | **Gastamos como si Dios no opinara.** | y gastamos como si Dios no tuviera nada que decir. |
@@ -50,14 +50,14 @@ El día del lanzamiento, **fija** en el perfil las piezas 03, 02 y 01. Los viern
 ```
 La fe no es un área más de tu vida. Es el lente para mirarlas todas.
 
-Vida Integral nace para mirar el liderazgo, la familia, la juventud, la educación, la espiritualidad y las finanzas desde la Biblia y la fe adventista. Cada semana: una idea, un texto y un paso concreto.
+Vida Integral nace para mirar el liderazgo, la familia, la juventud, la educación, la espiritualidad y las finanzas desde la Biblia. Cada semana: una idea, un texto y un paso concreto.
 
 📖 "Y todo lo que hacéis, sea de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios Padre por medio de él." (Colosenses 3:17, RVR1960)
 
 👉 Comenta el número del tema que quieres primero:
 1 Liderazgo · 2 Familia · 3 Jóvenes · 4 Educación · 5 Fe · 6 Finanzas
 .
-#Cosmovision #VidaCristiana #FeCristiana #Adventistas #LiderazgoCristiano #FamiliaCristiana #Biblia
+#Cosmovision #VidaCristiana #FeCristiana #LiderazgoCristiano #FamiliaCristiana #Biblia
 ```
 **Texto alternativo:** Montaje de escenas cotidianas (oficina, cena familiar, billetera y Biblia abierta) con el texto "Tu fe no es un área más de tu vida".
 
@@ -76,7 +76,7 @@ Solemos guardar la fe para el sábado y vivir el resto de la semana con otros cr
 
 👉 Guárdalo y dime: ¿cuál de las seis te cuesta más integrar con tu fe?
 .
-#Cosmovision #CosmovisionCristiana #FeYVida #Adventistas #Biblia #Proposito
+#Cosmovision #CosmovisionCristiana #FeYVida #Biblia #Proposito
 ```
 **Texto alternativo:** Carrusel de 10 láminas que presenta seis áreas (liderazgo, familia, jóvenes, educación, finanzas, espiritualidad), cada una con un principio bíblico.
 
@@ -89,7 +89,7 @@ Solemos guardar la fe para el sábado y vivir el resto de la semana con otros cr
 ```
 Bienvenido a Vida Integral.
 
-Aquí no separamos la fe del resto de la vida. Hablamos de liderazgo, familia, jóvenes, educación, espiritualidad y finanzas desde la Biblia y la cosmovisión adventista del séptimo día.
+Aquí no separamos la fe del resto de la vida. Hablamos de liderazgo, familia, jóvenes, educación, espiritualidad y finanzas desde la Biblia.
 
 Lo que vas a encontrar cada semana:
 · Una idea clara
@@ -100,7 +100,7 @@ Lunes, liderazgo y educación · Miércoles, familia y finanzas · Jueves, jóve
 
 👉 Sigue la cuenta y activa las notificaciones para no perderte nada.
 .
-#VidaIntegral #CosmovisionCristiana #Adventistas #FeCristiana
+#VidaIntegral #CosmovisionCristiana #FeCristiana
 ```
 **Texto alternativo:** Tarjeta de bienvenida con el logo de Vida Integral y los seis temas: Liderazgo, Familia, Jóvenes, Educación, Espiritualidad y Finanzas.
 
@@ -119,7 +119,7 @@ Cuando entiendes que todo es de Dios, tu papel cambia: dejas de ser dueño y pas
 
 👉 Reto de 7 días: anota todo lo que gastes. Comenta "ACEPTO" si te unes.
 .
-#FinanzasCristianas #Mayordomia #FinanzasPersonales #Diezmo #Adventistas #Presupuesto
+#FinanzasCristianas #Mayordomia #FinanzasPersonales #Diezmo #Presupuesto
 ```
 **Texto alternativo:** Carrusel sobre mayordomía cristiana: cuatro razones por las que ser administrador y no dueño cambia la forma de manejar el dinero, con el Salmo 24:1 y Lucas 16:10.
 
@@ -147,7 +147,7 @@ Las notas, los likes, el trabajo o el físico pueden cambiar mañana. Lo que Dio
 
 👉 Envíaselo a alguien que necesita escucharlo hoy.
 .
-#JovenesCristianos #Identidad #IdentidadEnCristo #SaludEmocional #JovenesAdventistas #Fe
+#JovenesCristianos #Identidad #IdentidadEnCristo #SaludEmocional #JovenesConProposito #Fe
 ```
 **Texto alternativo:** Escenas de un examen, un celular y un joven mirando por la ventana, con el texto "Tu identidad no es tu rendimiento" y 1 Samuel 16:7.
 
@@ -176,7 +176,7 @@ Desde la creación, Dios apartó un día para detenernos, recordar quién nos cr
 
 👉 ¿Cómo te preparas para recibir el sábado? Cuéntanos en los comentarios.
 .
-#Sabado #FelizSabado #DiaDeReposo #Adventistas #Descanso #FeCristiana
+#Sabado #FelizSabado #DiaDeReposo #Descanso #FeCristiana
 ```
 **Texto alternativo:** Escenas de una agenda llena, un atardecer y una mesa preparada, con el texto "El sábado no es una regla. Es una cita" y Marcos 2:27.
 
@@ -213,7 +213,7 @@ Y una que lo destruye: necesitar el aplauso.
 
 👉 ¿Cuál te cuesta más? Comenta el número.
 .
-#LiderazgoCristiano #LiderazgoDeServicio #Liderazgo #LideresDeIglesia #Adventistas
+#LiderazgoCristiano #LiderazgoDeServicio #Liderazgo #LiderazgoConProposito
 ```
 **Texto alternativo:** Escenas de trabajo en equipo con la lista de cinco señales de un líder de servicio y Marcos 10:45.
 
@@ -232,7 +232,7 @@ Un hábito pequeño que se cumple vale más que uno ideal que nunca llega. Canta
 
 👉 Guárdalo para esta noche y compártelo con otra familia.
 .
-#CultoFamiliar #FamiliaCristiana #CrianzaCristiana #Padres #Adventistas #Hogar
+#CultoFamiliar #FamiliaCristiana #CrianzaCristiana #Padres #Hogar
 ```
 **Texto alternativo:** Carrusel con una guía de culto familiar de 10 minutos en cuatro partes: cantar, leer, conversar y orar, con Deuteronomio 6:6-7.
 
@@ -265,7 +265,7 @@ Donde se cruzan las tres, suele estar tu vocación.
 
 👉 Envíaselo a alguien que está decidiendo su carrera.
 .
-#Vocacion #OrientacionVocacional #JovenesCristianos #Proposito #JovenesAdventistas #Universidad
+#Vocacion #OrientacionVocacional #JovenesCristianos #Proposito #JovenesConProposito #Universidad
 ```
 **Texto alternativo:** Escenas de un estudiante, manos creando y voluntariado, con tres preguntas para elegir carrera y Proverbios 15:22.
 
@@ -301,7 +301,7 @@ La fe no se mide por la emoción. Los Salmos están llenos de oraciones honestas
 
 Si lo que sientes es una tristeza profunda que no se va, busca también ayuda profesional. La fe y la ayuda profesional no se excluyen.
 .
-#Oracion #VidaDeOracion #FeCristiana #SaludEmocional #Adventistas #Salmos
+#Oracion #VidaDeOracion #FeCristiana #SaludEmocional #Salmos
 ```
 **Texto alternativo:** Escenas de noche, lluvia y una Biblia abierta en los Salmos, con tres ideas para orar sin ganas y Romanos 8:26.
 

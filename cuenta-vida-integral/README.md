@@ -1,6 +1,6 @@
 # Vida Integral — cuenta de Instagram sin rostro
 
-Paquete de lanzamiento: liderazgo, familia, jóvenes, educación, espiritualidad y finanzas desde la cosmovisión adventista del séptimo día.
+Paquete de lanzamiento: liderazgo, familia, jóvenes, educación, espiritualidad y finanzas desde una cosmovisión bíblica.
 
 | Archivo | Qué contiene |
 |---|---|

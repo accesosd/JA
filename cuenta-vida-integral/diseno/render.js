@@ -125,7 +125,7 @@ function lamina(pieza, l, i) {
         <div style="position:absolute;left:96px;right:96px;top:96px;display:flex;align-items:center;gap:30px">${anillo(120, 14)}
           <div><div style="font-size:28px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:${MUTED}">Bienvenido a</div>
           <div class="serif" style="font-weight:800;font-size:76px;line-height:1">${BRAND}</div></div></div>
-        <p class="serif" style="position:absolute;left:96px;right:96px;top:300px;font-weight:600;font-size:56px;line-height:1.15">La vida entera, vista desde la Biblia y la fe adventista.</p>
+        <p class="serif" style="position:absolute;left:96px;right:96px;top:300px;font-weight:600;font-size:56px;line-height:1.15">La vida entera, vista desde la Biblia.</p>
         <div style="position:absolute;left:96px;right:96px;top:520px;display:grid;grid-template-columns:1fr 1fr;gap:24px">${chips}</div>
         <div style="position:absolute;left:96px;right:96px;bottom:150px;border-top:3px solid ${INK};padding-top:36px;display:flex;justify-content:space-between;font-size:34px;font-weight:600">
           <span>Una idea</span><span>·</span><span>Un texto bíblico</span><span>·</span><span>Un paso concreto</span></div>
@@ -165,7 +165,7 @@ function vistaFeed(tiles) {
       <img src="${dataUrl(path.join(OUT, 'perfil/foto-perfil.png'))}" style="width:190px;height:190px;border-radius:50%;border:1px solid #ddd">
       <div style="display:flex;gap:56px;font-size:30px;text-align:center"><div><b>10</b><br>publicaciones</div><div><b>0</b><br>seguidores</div><div><b>0</b><br>seguidos</div></div></div>
     <div style="padding:0 48px 26px;font-size:28px;line-height:1.4"><b>${NOMBRE_PERFIL}</b><br><span style="color:#777">Creador digital</span><br>
-      Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas<br>La vida entera desde la Biblia.<br>Cosmovisión adventista del 7.º día ↓</div>
+      Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas<br>La vida entera desde la Biblia.<br>Una cosmovisión bíblica ↓</div>
     <div style="padding:0 48px 30px;display:flex;gap:30px">${ORDEN_ANILLO.map((k) => `<div style="text-align:center;font-size:20px"><img src="${dataUrl(path.join(OUT, `destacadas/${k}.png`))}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;outline:2px solid #ccc"><br>${PILARES[k].nombre}</div>`).join('')}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${grid}</div>`);
 }

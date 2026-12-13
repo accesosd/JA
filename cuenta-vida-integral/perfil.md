@@ -16,17 +16,17 @@
    ```
    Liderazgo · Familia · Jóvenes · Educación · Fe · Finanzas
    La vida entera desde la Biblia 📖
-   Cosmovisión adventista del 7.º día 👇
+   Una cosmovisión bíblica 👇
    ```
 2. ```
    Seis áreas, un solo centro.
    Principios bíblicos prácticos para liderar, educar y vivir con propósito.
-   Fe adventista 📖👇
+   Biblia y vida 📖👇
    ```
 3. ```
    ¿Y si toda tu vida tuviera un mismo propósito?
    Ideas bíblicas para familia, liderazgo y finanzas.
-   Cosmovisión adventista 👇
+   Cosmovisión bíblica 👇
    ```
 
 ## Destacadas (portadas en `diseno/png/destacadas/`)
@@ -55,7 +55,7 @@ Para crear una destacada sin historias publicadas: sube la portada como historia
   | Cosmovisión / CTA | `#1E252B` |
   | Fondo | `#F3EDE3` |
 - **Tipografías:** Fraunces (títulos) e Inter (texto). Ambas gratuitas en Google Fonts y disponibles en Canva.
-- **Regla:** sin logo oficial de la Iglesia Adventista (es marca registrada). La identidad adventista se dice en la bio y en el contenido.
+- **Regla:** el contenido público **no menciona "adventista" ni "iglesia"** (ni en textos, imágenes, bio o hashtags). La cosmovisión se transmite por los principios bíblicos, no por etiquetas.
 
 ## Por qué funciona sin rostro
 La cuenta se sostiene en tres cosas que no necesitan cara: **diseño reconocible** (colores por pilar), **frases con gancho** y **b-roll** (manos, Biblia, naturaleza, ciudad, escritorio). Para crear cercanía sin mostrarte: usa tu voz en off (recomendado desde el mes 2), responde todos los comentarios y haz preguntas en historias.

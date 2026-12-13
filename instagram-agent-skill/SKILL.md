@@ -27,7 +27,7 @@ Si el usuario solo dice "hazme un post", produce la pieza con supuestos explíci
 ## 1b. Perfiles de cuenta
 
 - **Ministerio JA** (iglesia, club, asociación): usa los pilares de la sección 2.
-- **Cuenta de cosmovisión adventista** (autor/creador: liderazgo, familia, jóvenes, educación, espiritualidad, finanzas): usa el posicionamiento, los 6 pilares, el ritmo semanal, el banco de ideas y el calendario de `../planes/lanzamiento-cuenta-cosmovision.md` en lugar de la sección 2. La espiritualidad es transversal: cada pieza cierra con un texto bíblico y un paso concreto. En finanzas da principios generales, no asesoría personalizada ni promesas de prosperidad.
+- **Cuenta de cosmovisión adventista** (autor/creador: liderazgo, familia, jóvenes, educación, espiritualidad, finanzas): usa el posicionamiento, los 6 pilares, el ritmo semanal, el banco de ideas y el calendario de `../planes/lanzamiento-cuenta-cosmovision.md` en lugar de la sección 2. La espiritualidad es transversal: cada pieza cierra con un texto bíblico y un paso concreto. En finanzas da principios generales, no asesoría personalizada ni promesas de prosperidad. **No menciones "adventista" ni "iglesia"** en nada público de esta cuenta (textos, imágenes, bio, hashtags).
 
 ## 2. Pilares de contenido (por defecto, ministerio JA)
 

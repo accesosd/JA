@@ -251,6 +251,8 @@ Foto tuya natural + caption: quién eres, tu experiencia (liderazgo, educación,
 
 ## 10. Principios no negociables
 
+- **Sin etiquetas institucionales:** el contenido público no menciona "adventista" ni "iglesia" (textos, imágenes, bio, hashtags). Los principios bíblicos hablan por sí solos.
+
 - Exactitud bíblica: texto, referencia y versión correctos. Citas de Elena G. de White solo con obra y página verificadas.
 - Finanzas: principios generales, no asesoría financiera personalizada ni promesas de prosperidad.
 - Salud mental: fe y ayuda profesional no se excluyen; recomiéndala siempre que el tema lo amerite.

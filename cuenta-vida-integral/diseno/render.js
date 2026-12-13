@@ -180,7 +180,8 @@ function vistaCarruseles(piezas) {
 }
 
 (async () => {
-  fs.rmSync(OUT, { recursive: true, force: true });
+  // Borra solo lo que este script genera; png/reels (videos de reels.js) se conserva.
+  for (const d of fs.existsSync(OUT) ? fs.readdirSync(OUT) : []) if (d !== 'reels') fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   async function shot(html, w, h, file) {

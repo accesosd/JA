@@ -34,3 +34,4 @@
 > La publicación del 07:39 (Dg4XOiPDm6B) fue borrada por el dueño desde la app (13 dic 2026).
 | 2026-12-13 03:26 | prueba reel 01 con voz | contenedor 17875075833659446 FINISHED, sin publicar | — |
 | 2026-12-13 08:28 | 01 | REEL | https://www.instagram.com/reel/Dg4cuBEusuv/ |
+> El reel 01 de revisión (Dg4cuBEusuv) ya no está en el perfil (comprobado el 13 dic 2026, 7:58 p. m.); se volverá a publicar el 4 de enero junto con el 02.

@@ -21,6 +21,7 @@ const V = {
   luc1610: ['El que es fiel en lo muy poco, también en lo más es fiel.', 'Lucas 16:10'],
   mal310:  ['Traed todos los diezmos al alfolí y haya alimento en mi casa; y probadme ahora en esto, dice Jehová de los ejércitos, si no os abriré las ventanas de los cielos, y derramaré sobre vosotros bendición hasta que sobreabunde.', 'Malaquías 3:10'],
   ex208:   ['Acuérdate del día de reposo para santificarlo.', 'Éxodo 20:8'],
+  efe51516: ['Mirad, pues, con diligencia cómo andéis, no como necios sino como sabios, aprovechando bien el tiempo, porque los días son malos.', 'Efesios 5:15-16'],
   deu667:  ['Y estas palabras que yo te mando hoy, estarán sobre tu corazón; y las repetirás a tus hijos, y hablarás de ellas estando en tu casa, y andando por el camino, y al acostarte, y cuando te levantes.', 'Deuteronomio 6:6-7'],
 };
 
@@ -104,6 +105,21 @@ const PIEZAS = [
       { t: 'cta', titulo: 'Guárdalo para mañana.', texto: 'Y cuéntanos cuál van a probar. Feliz sábado.' },
     ],
   },
+  {
+    id: '16-carrusel-familia-pantallas', pilar: 'familia', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'Pantallas en casa: un acuerdo que sí funciona.', sub: 'Menos peleas, más acuerdos.' },
+      { t: 'punto', titulo: 'Prohibir sin explicar no funciona.', texto: 'Un acuerdo hecho entre todos, y cumplido también por los adultos, sí.' },
+      { t: 'punto', n: '1', titulo: 'Zonas sin pantallas.', texto: 'La mesa y los dormitorios. Ahí se conversa y se descansa.' },
+      { t: 'punto', n: '2', titulo: 'Horarios claros.', texto: 'Una hora para apagar todo, por ejemplo una hora antes de dormir.' },
+      { t: 'punto', n: '3', titulo: 'Los adultos primero.', texto: 'Los hijos imitan lo que ven, no lo que escuchan.' },
+      { t: 'punto', n: '4', titulo: 'Qué vemos importa.', texto: 'Elijan juntos contenidos que edifiquen.', ref: 'Salmo 101:3' },
+      { t: 'punto', n: '5', titulo: 'Un día de descanso digital.', texto: 'Un día a la semana para la naturaleza, los juegos de mesa y las visitas.' },
+      { t: 'verso', v: V.efe51516 },
+      { t: 'paso', texto: 'Esta semana, reúnanse en familia, escriban juntos su acuerdo en una hoja y péguenla en la nevera.' },
+      { t: 'cta', titulo: 'Guárdalo y compártelo.', texto: '¿Cuál de los 5 les cuesta más? Cuéntanos en los comentarios.' },
+    ],
+  },
 ];
 
 // Portadas de reels (1080×1920). El guion completo está en ../contenido-semanas-1-2.md
@@ -116,6 +132,9 @@ const REELS = [
   { id: '10-reel-orar-sin-sentir',        pilar: 'espiritualidad', titulo: 'Cómo orar cuando no sientes nada.' },
   { id: '11-reel-educacion-crecer-4-dimensiones', pilar: 'educacion', titulo: 'Jesús también tuvo que crecer.' },
   { id: '13-reel-jovenes-decir-no',       pilar: 'jovenes',        titulo: 'Cómo decir que no sin perder amigos.' },
+  { id: '15-reel-liderazgo-nehemias',     pilar: 'liderazgo',      titulo: 'Nehemías: un plan en 4 pasos.' },
+  { id: '17-reel-jovenes-noviazgo',       pilar: 'jovenes',        titulo: 'Noviazgo con propósito: 5 preguntas.' },
+  { id: '18-reel-espiritualidad-salud',   pilar: 'espiritualidad', titulo: 'Tu cuerpo también adora: 8 hábitos.' },
 ];
 
 module.exports = { BRAND, HANDLE, NOMBRE_PERFIL, PILARES, PIEZAS, REELS };

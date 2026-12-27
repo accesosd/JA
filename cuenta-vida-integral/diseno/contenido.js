@@ -22,6 +22,7 @@ const V = {
   mal310:  ['Traed todos los diezmos al alfolí y haya alimento en mi casa; y probadme ahora en esto, dice Jehová de los ejércitos, si no os abriré las ventanas de los cielos, y derramaré sobre vosotros bendición hasta que sobreabunde.', 'Malaquías 3:10'],
   ex208:   ['Acuérdate del día de reposo para santificarlo.', 'Éxodo 20:8'],
   efe51516: ['Mirad, pues, con diligencia cómo andéis, no como necios sino como sabios, aprovechando bien el tiempo, porque los días son malos.', 'Efesios 5:15-16'],
+  rom138:  ['No debáis a nadie nada, sino el amaros unos a otros; porque el que ama al prójimo, ha cumplido la ley.', 'Romanos 13:8'],
   deu667:  ['Y estas palabras que yo te mando hoy, estarán sobre tu corazón; y las repetirás a tus hijos, y hablarás de ellas estando en tu casa, y andando por el camino, y al acostarte, y cuando te levantes.', 'Deuteronomio 6:6-7'],
 };
 
@@ -120,6 +121,21 @@ const PIEZAS = [
       { t: 'cta', titulo: 'Guárdalo y compártelo.', texto: '¿Cuál de los 5 les cuesta más? Cuéntanos en los comentarios.' },
     ],
   },
+  {
+    id: '20-carrusel-finanzas-deudas', pilar: 'finanzas', formato: 'carrusel',
+    laminas: [
+      { t: 'portada', titulo: 'Deudas: un plan de 4 pasos para salir.', sub: 'Enero pasó. Las cuotas, no.' },
+      { t: 'punto', titulo: 'La deuda no es solo un número.', texto: 'Quita libertad, paz y opciones.', ref: 'Proverbios 22:7' },
+      { t: 'punto', n: '1', titulo: 'Haz la lista completa.', texto: 'A quién le debes, cuánto, qué interés pagas y cuál es la cuota mínima.' },
+      { t: 'punto', n: '2', titulo: 'Deja de endeudarte.', texto: 'Guarda las tarjetas y no abras créditos nuevos mientras sales.' },
+      { t: 'punto', n: '3', titulo: 'Ataca una deuda a la vez.', texto: 'Paga el mínimo en todas y lo extra en una: la más pequeña o la de mayor interés.' },
+      { t: 'punto', n: '4', titulo: 'Celebra y sigue.', texto: 'Cuando saldes una, suma esa cuota a la siguiente.' },
+      { t: 'verso', v: V.rom138 },
+      { t: 'punto', titulo: 'Antes de la próxima compra:', texto: 'Siéntate y calcula los gastos, como quien va a construir una torre.', ref: 'Lucas 14:28' },
+      { t: 'paso', texto: 'Hoy mismo escribe tu lista de deudas completa. Lo que no se ve no se puede pagar.' },
+      { t: 'cta', titulo: 'Guárdalo y empieza hoy.', texto: 'Escribe “LIBRE” en los comentarios si hoy haces tu lista.' },
+    ],
+  },
 ];
 
 // Portadas de reels (1080×1920). El guion completo está en ../contenido-semanas-1-2.md
@@ -135,6 +151,9 @@ const REELS = [
   { id: '15-reel-liderazgo-nehemias',     pilar: 'liderazgo',      titulo: 'Nehemías: un plan en 4 pasos.' },
   { id: '17-reel-jovenes-noviazgo',       pilar: 'jovenes',        titulo: 'Noviazgo con propósito: 5 preguntas.' },
   { id: '18-reel-espiritualidad-salud',   pilar: 'espiritualidad', titulo: 'Tu cuerpo también adora: 8 hábitos.' },
+  { id: '19-reel-educacion-docentes',     pilar: 'educacion',      titulo: '5 prácticas de docentes que dejan huella.' },
+  { id: '21-reel-jovenes-universidad',    pilar: 'jovenes',        titulo: 'Tu fe en la universidad: 4 retos reales.' },
+  { id: '22-reel-espiritualidad-devocional', pilar: 'espiritualidad', titulo: '15 minutos con Dios que sí se sostienen.' },
 ];
 
 module.exports = { BRAND, HANDLE, NOMBRE_PERFIL, PILARES, PIEZAS, REELS };

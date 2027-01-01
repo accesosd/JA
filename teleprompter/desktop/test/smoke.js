@@ -19,9 +19,34 @@ $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Dra
 for($x=0;$x -lt $b.Width;$x+=8){for($y=0;$y -lt $b.Height;$y+=8){$c=$i.GetPixel($x,$y); if($c.R -gt 240 -and $c.G -lt 15 -and $c.B -gt 240){$n++}}}; $n`;
   return +execFileSync('powershell', ['-NoProfile', '-Command', ps]).toString().trim();
 }
+// Si la voz falla, separa las causas: micrófono, reloj de audio o motor de reconocimiento
+async function diagnose(app, p, w) {
+  console.log('diag palabras:', await w.locator('.said').count(), 'mensaje:', await w.textContent('.msg'), 'botón:', await w.textContent('.play'));
+  console.log('diag micro:', JSON.stringify(await p.evaluate(async () => {
+    const out = {};
+    for (const rate of [16000, undefined]) try {
+      const m = await navigator.mediaDevices.getUserMedia({ audio: true }), c = new AudioContext(rate ? { sampleRate: rate } : {});
+      const a = c.createAnalyser(), b = new Float32Array(a.fftSize); c.createMediaStreamSource(m).connect(a);
+      const t0 = c.currentTime; let peak = 0;
+      for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 100)); a.getFloatTimeDomainData(b); for (const v of b) peak = Math.max(peak, Math.abs(v)); }
+      out[rate || 'normal'] = { estado: c.state, avanza: c.currentTime - t0, pico: peak, pista: m.getTracks()[0].label };
+      m.getTracks().forEach(t => t.stop()); c.close();
+    } catch (e) { out[rate || 'normal'] = String(e); }
+    return out;
+  })));
+  const raw = fs.readFileSync(wav), from = 44, step = 22050 / 16000, pcm = [];
+  for (let i = 0; from + 2 * Math.floor(i * step) + 1 < raw.length; i++) pcm.push(raw.readInt16LE(from + 2 * Math.floor(i * step)) / 32768);
+  console.log('diag motor:', await p.evaluate(async pcm => {
+    let last = ''; desktop.onVoice(m => { last = JSON.stringify(m); }); desktop.voiceReset();
+    const s = new Float32Array([...pcm, ...Array(16000).fill(0)]);
+    for (let i = 0; i < s.length; i += 1600) desktop.voiceFeed(s.slice(i, i + 1600));
+    await new Promise(r => setTimeout(r, 10000)); return last || 'sin respuesta';
+  }, pcm));
+}
 (async () => {
   const args = ['--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + wav];
   if (process.platform === 'linux') args.push('--no-sandbox');
+  if (process.platform === 'darwin') args.push('--disable-features=AudioServiceSandbox');   // el audio aislado no puede leer el archivo de prueba
   const exe = process.argv[2];
   const app = await _electron.launch(exe ? { executablePath: path.resolve(exe), args } : { args: [path.join(__dirname, '..'), ...args] });
   try {
@@ -35,7 +60,7 @@ for($x=0;$x -lt $b.Width;$x+=8){for($y=0;$y -lt $b.Height;$y+=8){$c=$i.GetPixel(
     console.log('ventanas [encima, protegida]:', JSON.stringify(info));
     assert(info.some(i => i[0]), 'la flotante debe quedar encima');
     await w.click('.play');
-    await until(async () => await w.locator('.said').count() >= 16, 'el texto sigue la voz');
+    await until(async () => await w.locator('.said').count() >= 16, 'el texto sigue la voz').catch(async e => { await diagnose(app, p, w); throw e; });
     assert(await w.locator('.said').count() <= 18, 'no debe pasarse de lo leído');
     assert(await w.locator('.msg').isHidden(), 'sin mensajes de error');
     await w.screenshot({ path: path.join(__dirname, '..', 'dist', 'flotante.png') }).catch(() => {});

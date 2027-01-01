@@ -1,8 +1,9 @@
-const { app, BrowserWindow, Menu, globalShortcut, ipcMain, screen, session, utilityProcess } = require('electron');
+const { app, BrowserWindow, Menu, globalShortcut, ipcMain, screen, session, systemPreferences, utilityProcess } = require('electron');
 const path = require('path');
 
 let main = null, floating = null, hide = true, voice = null, closing = false;
-const KEYS = { 'Control+Shift+Space': 'play', 'Control+Shift+PageUp': 'prev', 'Control+Shift+PageDown': 'next' };
+const mac = process.platform === 'darwin';
+const KEYS = mac ? { 'Control+Shift+Space': 'play', 'Control+Alt+Up': 'prev', 'Control+Alt+Down': 'next' } : { 'Control+Shift+Space': 'play', 'Control+Shift+PageUp': 'prev', 'Control+Shift+PageDown': 'next' };
 
 // Windows deja la ventana fuera de cualquier captura o pantalla compartida
 const protect = () => { for (const w of [main, floating]) if (w && !w.isDestroyed()) w.setContentProtection(hide); };
@@ -33,6 +34,7 @@ function createMain() {
   wc.on('did-create-window', w => {
     floating = w;
     w.setAlwaysOnTop(true, 'screen-saver');   // también sobre presentaciones a pantalla completa
+    if (mac) w.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
     protect(); w.on('show', protect);
     w.webContents.on('will-navigate', e => e.preventDefault());
     w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -58,9 +60,14 @@ else {
   ipcMain.on('feed', (_, samples) => voice?.postMessage(samples));
   ipcMain.on('reset', () => { if (!voice) startVoice(); voice.postMessage('reset'); });
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    // en Mac, copiar y pegar con el teclado dependen del menú
+    Menu.setApplicationMenu(mac ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]) : null);
     // solo el micrófono; nada de cámara, ubicación ni avisos
-    session.defaultSession.setPermissionRequestHandler((_, what, ok, d) => ok(what === 'media' && !(d.mediaTypes || []).includes('video')));
+    session.defaultSession.setPermissionRequestHandler(async (_, what, ok, d) => {
+      if (what !== 'media' || (d.mediaTypes || []).includes('video')) return ok(false);
+      if (!mac || app.commandLine.hasSwitch('use-fake-device-for-media-stream')) return ok(true);
+      ok(await systemPreferences.askForMediaAccess('microphone'));
+    });
     session.defaultSession.setPermissionCheckHandler((_, what) => what === 'media');
     startVoice(); createMain();
   });

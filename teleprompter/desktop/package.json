@@ -19,6 +19,13 @@
     "files": ["main.js", "preload.js", "voice.js", "index.html"],
     "extraResources": [{ "from": "model", "to": "model" }, "LICENCIAS.txt"],
     "win": { "target": "nsis" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": "universal" }],
+      "category": "public.app-category.productivity",
+      "identity": "-", "hardenedRuntime": false, "gatekeeperAssess": false,
+      "extendInfo": { "NSMicrophoneUsageDescription": "Para que el texto avance siguiendo tu voz. El audio no sale de este computador." }
+    },
+    "dmg": { "artifactName": "Teleprompter-Mac.${ext}" },
     "linux": { "target": "dir" },
     "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Teleprompter-Instalador.${ext}", "installerLanguages": ["es_ES"], "language": "3082" }
   }

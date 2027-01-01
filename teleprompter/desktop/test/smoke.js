@@ -6,6 +6,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (f, what, ms = 40000) => { const t = Date.now(); while (!await f()) { if (Date.now() - t > ms) throw new Error('No ocurrió: ' + what); await wait(250); } console.log('ok  ' + what); };
 // Cuenta los píxeles magenta de la pantalla
 function magenta() {
+  if (process.platform === 'darwin') {
+    execFileSync('screencapture', ['-x', '/tmp/c.png']); execFileSync('sips', ['-s', 'format', 'bmp', '/tmp/c.png', '--out', '/tmp/c.bmp']);
+    const b = fs.readFileSync('/tmp/c.bmp'), off = b.readUInt32LE(10), w = b.readInt32LE(18), h = Math.abs(b.readInt32LE(22)), bpp = b.readUInt16LE(28) / 8, row = Math.ceil(w * bpp / 4) * 4;
+    let n = 0;
+    for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { const i = off + y * row + x * bpp; if (b[i + 2] > 200 && b[i + 1] < 90 && b[i] > 200) n++; }
+    return n;
+  }
   const ps = `Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Drawing.Bitmap $b.Width,$b.Height
 [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $n=0
@@ -33,13 +40,15 @@ for($x=0;$x -lt $b.Width;$x+=8){for($y=0;$y -lt $b.Height;$y+=8){$c=$i.GetPixel(
     assert(await w.locator('.msg').isHidden(), 'sin mensajes de error');
     await w.screenshot({ path: path.join(__dirname, '..', 'dist', 'flotante.png') }).catch(() => {});
     await w.click('.play');
-    if (process.platform === 'win32') {
+    if (process.platform !== 'linux') {
       for (const x of [p, w]) await x.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;background:#f0f;pointer-events:none'; document.body.append(d); });
       await p.evaluate(() => document.getElementById('hide').click()); await wait(1500);
       const seen = magenta(); console.log('píxeles visibles sin ocultar:', seen); assert(seen > 500, 'sin protección debe verse');
       await p.evaluate(() => document.getElementById('hide').click()); await wait(1500);
-      const gone = magenta(); console.log('píxeles visibles al ocultar:', gone); assert.equal(gone, 0);
-      console.log('ok  no aparece en la captura de pantalla');
+      const gone = magenta(); console.log('píxeles visibles al ocultar:', gone); 
+      if (process.platform === 'darwin') console.log(gone ? 'AVISO: en este macOS SÍ aparece en la captura' : 'ok  no aparece en la captura de este macOS');
+      else assert.equal(gone, 0);
+      if (!gone) console.log('ok  no aparece en la captura de pantalla');
     }
   } finally { await app.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

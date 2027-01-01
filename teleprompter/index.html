@@ -299,7 +299,7 @@ function listen() {
   r.onerror = e => {
     if (rec !== r || e.error === 'no-speech' || e.error === 'aborted') return;
     fails++;
-    const fatal = { 'engine': 'El motor de voz falló. Cierra y vuelve a abrir la aplicación, o desactiva «Avanzar siguiendo mi voz».', 'not-allowed': app ? 'Falta el permiso del micrófono. Actívalo en Configuración de Windows, Privacidad, Micrófono.' : 'Falta el permiso del micrófono. Actívalo en la barra de direcciones de la pestaña del teleprompter.', 'service-not-allowed': 'El reconocimiento de voz está bloqueado en este navegador.', 'audio-capture': 'No se encontró un micrófono.', 'language-not-supported': 'El navegador no reconoce ese idioma.' }[e.error];
+    const fatal = { 'engine': 'El motor de voz falló. Cierra y vuelve a abrir la aplicación, o desactiva «Avanzar siguiendo mi voz».', 'not-allowed': app ? 'Falta el permiso del micrófono. Actívalo en ' + (app.mac ? 'Ajustes del Sistema, Privacidad y seguridad, Micrófono, y vuelve a abrir la aplicación.' : 'Configuración de Windows, Privacidad, Micrófono.') : 'Falta el permiso del micrófono. Actívalo en la barra de direcciones de la pestaña del teleprompter.', 'service-not-allowed': 'El reconocimiento de voz está bloqueado en este navegador.', 'audio-capture': 'No se encontró un micrófono.', 'language-not-supported': 'El navegador no reconoce ese idioma.' }[e.error];
     if (fatal || fails > 3) { stop(); say(fatal || 'Se perdió el reconocimiento de voz. Revisa tu conexión o desactiva «Avanzar siguiendo mi voz».'); }
   };
   r.onend = () => setTimeout(() => { if (rec === r) try { r.start(); } catch {} }, 250);
@@ -408,7 +408,7 @@ $('undo').onclick = () => { S.docs.splice(gone.i, 0, gone.d); S.cur = gone.d.id;
 if (app) {
   $('hideRow').hidden = false; $('langRow').hidden = true;
   $('share').textContent = 'Con «Ocultar al compartir pantalla» activado, los demás no ven esta aplicación aunque compartas la pantalla completa. Compruébalo en una reunión de prueba.';
-  $('help').textContent = 'Desde cualquier programa, con la ventana flotante abierta: Ctrl+Shift+Espacio inicia o pausa, y Ctrl+Shift+Re Pág o Av Pág saltan de párrafo. Tu voz se procesa en este computador y no se envía a internet.';
+  $('help').textContent = 'Desde cualquier programa, con la ventana flotante abierta: Ctrl+Shift+Espacio inicia o pausa, y ' + (app.mac ? 'Control+Opción+↑ o ↓' : 'Ctrl+Shift+Re Pág o Av Pág') + ' saltan de párrafo. Tu voz se procesa en este computador y no se envía a internet.';
   app.hide(S.set.hide); app.onKey(k => act[k]?.());
 }
 open();

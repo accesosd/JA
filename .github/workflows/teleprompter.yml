@@ -33,3 +33,30 @@ jobs:
           path: teleprompter/desktop/dist/Teleprompter-Instalador.exe
           if-no-files-found: error
           compression-level: 0
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: teleprompter/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run dist
+      - name: Instalar y probar la aplicación instalada
+        run: |
+          sw_vers
+          hdiutil attach dist/Teleprompter-Mac.dmg -mountpoint /tmp/dmg -nobrowse -quiet
+          cp -R /tmp/dmg/Teleprompter.app /Applications/
+          codesign --verify --deep --strict /Applications/Teleprompter.app && echo "ok  firma local válida"
+          lipo -archs /Applications/Teleprompter.app/Contents/MacOS/Teleprompter
+          node test/smoke.js /Applications/Teleprompter.app/Contents/MacOS/Teleprompter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teleprompter-Mac
+          path: teleprompter/desktop/dist/Teleprompter-Mac.dmg
+          if-no-files-found: error
+          compression-level: 0

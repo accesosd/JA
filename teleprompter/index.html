@@ -105,16 +105,18 @@ h1{font-size:32px;line-height:1.05;margin:0}
       <label class="check"><input id="voice" type="checkbox">Avanzar siguiendo mi voz</label>
       <label class="check"><input id="count" type="checkbox">Cuenta regresiva de 3 segundos</label>
       <label class="check"><input id="mirror" type="checkbox">Texto en espejo</label>
-      <label><span>Idioma de la voz</span><select id="lang" style="min-height:44px;background:#222;border:1px solid #555;border-radius:8px;padding:0 8px"><option value="es-CO">Español (Colombia)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option><option value="en-US">Inglés</option><option value="pt-BR">Portugués</option></select></label>
+      <label class="check" id="hideRow" hidden><input id="hide" type="checkbox">Ocultar al compartir pantalla</label>
+      <label id="langRow"><span>Idioma de la voz</span><select id="lang" style="min-height:44px;background:#222;border:1px solid #555;border-radius:8px;padding:0 8px"><option value="es-CO">Español (Colombia)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option><option value="en-US">Inglés</option><option value="pt-BR">Portugués</option></select></label>
     </div>
-    <p class="hint"><strong>Al presentar, comparte solo una ventana o una pestaña.</strong> Si compartes la pantalla completa, los demás verán el teleprompter.</p>
-    <p class="hint">Teclado: espacio inicia o pausa, ↑ ↓ cambian la velocidad, ← → saltan de párrafo, R vuelve al inicio. Al seguir tu voz, el navegador puede enviar el audio a su servicio de reconocimiento (Google o Microsoft).</p>
+    <p class="hint" id="share"><strong>Al presentar, comparte solo una ventana o una pestaña.</strong> Si compartes la pantalla completa, los demás verán el teleprompter.</p>
+    <p class="hint" id="help">Teclado: espacio inicia o pausa, ↑ ↓ cambian la velocidad, ← → saltan de párrafo, R vuelve al inicio. Al seguir tu voz, el navegador puede enviar el audio a su servicio de reconocimiento (Google o Microsoft).</p>
   </section>
 </div>
 <div class="toast" id="toast" hidden><span>Guion borrado</span><button id="undo">Deshacer</button></div>
 
 <script>
-{
+(() => {   // aislado: una función open() global taparía window.open
+'use strict';
 const $ = id => document.getElementById(id);
 const stage = $('stage'), q = s => stage.querySelector(s);
 const view = q('.view'), roll = q('.roll'), countEl = q('.count'), msg = q('.msg'), fill = q('.bar div'), out = q('output'), playB = q('.play');
@@ -136,7 +138,7 @@ Muchas gracias. ¿Tienen alguna pregunta?`;
 // ---------- Datos ----------
 let S = { docs: [], cur: '', set: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
-S.set = Object.assign({ wpm: 130, size: 34, width: 640, voice: true, count: true, mirror: false, lang: 'es-CO' }, S.set);
+S.set = Object.assign({ wpm: 130, size: 34, width: 640, voice: true, count: true, mirror: false, hide: true, lang: 'es-CO' }, S.set);
 const newDoc = (title, text) => { const d = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title, text }; S.docs.push(d); S.cur = d.id; return d; };
 if (!S.docs.length) newDoc('Ejemplo', SAMPLE);
 const doc = () => S.docs.find(d => d.id === S.cur) || S.docs[0];
@@ -186,7 +188,7 @@ function paint() {
   fill.style.width = f * 100 + '%';
   out.textContent = `${clock(elapsed)} · faltan ${clock(secs() * (1 - f))}`;
 }
-function move(v) { y = clamp(v, 0, max); target = null; syncWord(); paint(); }
+function move(v) { y = clamp(v, 0, max); target = null; syncWord(); if (rec) app?.voiceReset(); paint(); }
 
 // ---------- Movimiento ----------
 let playing = false, counting = 0, last = 0, target = null, raf = 0;
@@ -229,7 +231,32 @@ function jump(d) {
 }
 
 // ---------- Voz ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const app = window.desktop;   // solo existe en la versión instalable
+// En la app instalable la voz se reconoce en el propio computador; misma interfaz que SpeechRecognition.
+class LocalSR {
+  async start() {
+    try {
+      app.onVoice(m => m.error ? this.onerror({ error: 'engine' }) : this.onresult({ results: [[{ transcript: m.text }]] }));
+      this.mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (this.off) return this.abort();
+      this.ctx = new AudioContext({ sampleRate: 16000 });
+      const url = URL.createObjectURL(new Blob([`registerProcessor('tap', class extends AudioWorkletProcessor {
+        constructor() { super(); this.b = new Float32Array(1600); this.n = 0; }
+        process(inp) { const c = inp[0][0]; if (c) for (const v of c) { this.b[this.n++] = v; if (this.n === 1600) { this.port.postMessage(this.b.slice()); this.n = 0; } } return true; }
+      })`], { type: 'text/javascript' }));
+      await this.ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+      if (this.off) return this.abort();
+      const tap = new AudioWorkletNode(this.ctx, 'tap', { numberOfOutputs: 0 });
+      app.voiceReset();
+      tap.port.onmessage = e => { if (!this.off) app.voiceFeed(e.data); };
+      this.ctx.createMediaStreamSource(this.mic).connect(tap);
+    } catch (e) {
+      this.onerror({ error: e.name === 'NotFoundError' || e.name === 'NotReadableError' ? 'audio-capture' : e.name === 'NotAllowedError' ? 'not-allowed' : 'engine' });
+    }
+  }
+  abort() { this.off = true; this.mic?.getTracks().forEach(t => t.stop()); if (this.ctx && this.ctx.state !== 'closed') this.ctx.close(); }
+}
+const SR = app ? LocalSR : window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
 function say(t) { msg.textContent = t; msg.hidden = !t; }
 function syncWord() {   // tras mover a mano, la voz continúa desde la línea marcada
@@ -239,7 +266,11 @@ function syncWord() {   // tras mover a mano, la voz continúa desde la línea m
 function shade() { words.forEach((w, i) => w.el.classList.toggle('said', S.set.voice && i <= cur)); }
 function hear(text) {
   const tail = text.split(/\s+/).map(norm).filter(Boolean).slice(-6).reverse();
-  if (!tail.length) return;
+  // el motor local entrega frases por bloques: si falla la última palabra, probamos con las anteriores
+  if (!match(tail) && app && tail.length > 3) match(tail.slice(1));
+}
+function match(tail) {
+  if (!tail.length) return false;
   let best = -1, top = 0;
   for (let j = Math.max(0, cur - 2); j <= Math.min(words.length - 1, cur + 30); j++) {
     if (words[j].n !== tail[0]) continue;
@@ -252,6 +283,7 @@ function hear(text) {
     if (best < 0 || score > top) { top = score; best = j; }
   }
   if (best > cur) { cur = best; target = Math.min(max, words[Math.min(words.length - 1, cur + 1)].el.offsetTop); shade(); }
+  return best >= 0;
 }
 function listen() {
   deafen();
@@ -267,7 +299,7 @@ function listen() {
   r.onerror = e => {
     if (rec !== r || e.error === 'no-speech' || e.error === 'aborted') return;
     fails++;
-    const fatal = { 'not-allowed': 'Falta el permiso del micrófono. Actívalo en la barra de direcciones de la pestaña del teleprompter.', 'service-not-allowed': 'El reconocimiento de voz está bloqueado en este navegador.', 'audio-capture': 'No se encontró un micrófono.', 'language-not-supported': 'El navegador no reconoce ese idioma.' }[e.error];
+    const fatal = { 'engine': 'El motor de voz falló. Cierra y vuelve a abrir la aplicación, o desactiva «Avanzar siguiendo mi voz».', 'not-allowed': app ? 'Falta el permiso del micrófono. Actívalo en Configuración de Windows, Privacidad, Micrófono.' : 'Falta el permiso del micrófono. Actívalo en la barra de direcciones de la pestaña del teleprompter.', 'service-not-allowed': 'El reconocimiento de voz está bloqueado en este navegador.', 'audio-capture': 'No se encontró un micrófono.', 'language-not-supported': 'El navegador no reconoce ese idioma.' }[e.error];
     if (fatal || fails > 3) { stop(); say(fatal || 'Se perdió el reconocimiento de voz. Revisa tu conexión o desactiva «Avanzar siguiendo mi voz».'); }
   };
   r.onend = () => setTimeout(() => { if (rec === r) try { r.start(); } catch {} }, 250);
@@ -281,7 +313,7 @@ async function float() {
   if (pip) { pip.focus(); return; }
   let w;
   try {
-    w = window.documentPictureInPicture
+    w = window.documentPictureInPicture && !app
       ? await documentPictureInPicture.requestWindow({ width: 700, height: 300 })
       : window.open('', 'teleprompter', 'popup,width=700,height=300');
   } catch { w = null; }
@@ -293,7 +325,7 @@ async function float() {
   $('away').hidden = false; $('float').textContent = 'Ventana flotante abierta';
   w.addEventListener('keydown', keys); w.addEventListener('resize', layout);
   w.addEventListener('pagehide', home);
-  say(window.documentPictureInPicture ? '' : 'Este navegador no mantiene la ventana encima de las demás. Chrome o Edge sí.');
+  say(app || window.documentPictureInPicture ? '' : 'Este navegador no mantiene la ventana encima de las demás. Chrome o Edge sí.');
   layout();
 }
 function home() {
@@ -309,19 +341,20 @@ addEventListener('pagehide', () => pip?.close());
 // ---------- Controles ----------
 function set(k, v) {
   S.set[k] = v;
+  if (k === 'hide') app?.hide(v);
   if (k === 'voice' || k === 'lang') { if (playing || counting) stop(); syncWord(); }
   save(); show(); layout();
 }
 function show() {
   const s = S.set;
   for (const k of ['wpm', 'size', 'width', 'lang']) $(k).value = s[k];
-  for (const k of ['voice', 'count', 'mirror']) $(k).checked = s[k];
+  for (const k of ['voice', 'count', 'mirror', 'hide']) $(k).checked = s[k];
   $('wpmV').textContent = s.wpm; $('sizeV').textContent = s.size + ' px'; $('widthV').textContent = s.width + ' px';
   if (document.activeElement !== $('mins')) $('mins').value = (secs() / 60).toFixed(1);
   $('words').textContent = words.length === 1 ? '1 palabra' : words.length + ' palabras';
 }
 for (const k of ['wpm', 'size', 'width']) $(k).oninput = e => set(k, +e.target.value);
-for (const k of ['voice', 'count', 'mirror']) $(k).onchange = e => set(k, e.target.checked);
+for (const k of ['voice', 'count', 'mirror', 'hide']) $(k).onchange = e => set(k, e.target.checked);
 $('lang').onchange = e => set('lang', e.target.value);
 $('mins').onchange = e => { const m = +e.target.value; if (m > 0 && words.length) set('wpm', clamp(Math.round(words.length / m), 60, 240)); e.target.value = (secs() / 60).toFixed(1); };
 
@@ -372,8 +405,14 @@ $('del').onclick = () => {
   open(); $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 8000);
 };
 $('undo').onclick = () => { S.docs.splice(gone.i, 0, gone.d); S.cur = gone.d.id; $('toast').hidden = true; open(); };
-open();
+if (app) {
+  $('hideRow').hidden = false; $('langRow').hidden = true;
+  $('share').textContent = 'Con «Ocultar al compartir pantalla» activado, los demás no ven esta aplicación aunque compartas la pantalla completa. Compruébalo en una reunión de prueba.';
+  $('help').textContent = 'Desde cualquier programa, con la ventana flotante abierta: Ctrl+Shift+Espacio inicia o pausa, y Ctrl+Shift+Re Pág o Av Pág saltan de párrafo. Tu voz se procesa en este computador y no se envía a internet.';
+  app.hide(S.set.hide); app.onKey(k => act[k]?.());
 }
+open();
+})();
 </script>
 </body>
 </html>

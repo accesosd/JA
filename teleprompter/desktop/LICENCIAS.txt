@@ -1,0 +1,2 @@
+Modelo de voz en español: Kroko ASR (community), de Banafo. https://huggingface.co/Banafo/Kroko-ASR  Licencia CC-BY-SA.
+Motor de reconocimiento: sherpa-onnx, del proyecto k2-fsa. https://github.com/k2-fsa/sherpa-onnx  Licencia Apache 2.0.

@@ -12,3 +12,15 @@ Teleprompter para Teams, Zoom, Google Meet y cualquier otra videollamada. Es un 
 - Los guiones se guardan en el navegador, no en un servidor.
 - "Avanzar siguiendo mi voz" necesita internet y micrófono; el navegador puede enviar el audio a su servicio de reconocimiento.
 - En Firefox y Safari la ventana puede no quedar encima de las demás.
+
+## Versión instalable para Windows
+
+La carpeta `desktop` tiene una aplicación de escritorio con la misma página. Añade tres cosas:
+
+- No aparece cuando compartes la pantalla completa (Windows 10 versión 2004 o posterior).
+- Reconoce tu voz en español dentro del computador, sin enviar el audio a internet.
+- Atajos desde cualquier programa: Ctrl+Shift+Espacio inicia o pausa; Ctrl+Shift+Re Pág y Av Pág saltan de párrafo.
+
+GitHub crea y prueba el instalador en cada cambio: pestaña **Actions**, última ejecución de "Instalador del teleprompter", archivo `Teleprompter-Instalador`. No está firmado, así que Windows mostrará un aviso: **Más información** y luego **Ejecutar de todas formas**.
+
+Para probarla en desarrollo: `npm install` y `npm start` dentro de `desktop`.

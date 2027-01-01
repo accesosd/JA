@@ -1,0 +1,35 @@
+name: Instalador del teleprompter
+on:
+  push:
+    paths: ['teleprompter/**', '.github/workflows/teleprompter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: teleprompter/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run dist
+      - name: Instalar y probar la aplicación instalada
+        shell: pwsh
+        run: |
+          Start-Process dist\Teleprompter-Instalador.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Teleprompter.exe | Select-Object -First 1
+          if (-not $exe) { throw 'No se instaló' }
+          node test/smoke.js $exe.FullName
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teleprompter-Instalador
+          path: teleprompter/desktop/dist/Teleprompter-Instalador.exe
+          if-no-files-found: error
+          compression-level: 0

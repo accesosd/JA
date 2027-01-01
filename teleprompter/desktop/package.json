@@ -1,0 +1,25 @@
+{
+  "name": "teleprompter",
+  "productName": "Teleprompter",
+  "version": "1.0.0",
+  "description": "Teleprompter que sigue la voz y no aparece al compartir pantalla",
+  "author": "accesosd",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --publish never",
+    "test": "node test/smoke.js"
+  },
+  "dependencies": { "sherpa-onnx": "2.0.4" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0", "playwright-core": "1.56.0" },
+  "build": {
+    "appId": "com.accesosd.teleprompter",
+    "files": ["main.js", "preload.js", "voice.js", "index.html"],
+    "extraResources": [{ "from": "model", "to": "model" }, "LICENCIAS.txt"],
+    "win": { "target": "nsis" },
+    "linux": { "target": "dir" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Teleprompter-Instalador.${ext}", "installerLanguages": ["es_ES"], "language": "3082" }
+  }
+}

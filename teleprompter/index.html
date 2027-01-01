@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Teleprompter</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:#fff;color:#111;color-scheme:light}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.file{min-height:44px;padding:0 16px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.file:hover{background:#eee}
+:focus-visible,.file:focus-within{outline:3px solid #1f6feb;outline-offset:2px}
+[hidden]{display:none!important}
+
+.app{min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.write{display:flex;flex-direction:column;padding:20px 24px;gap:14px}
+h1{font-size:32px;line-height:1.05;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#docs{flex:1 1 160px;min-height:44px;padding:0 10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+#title{border:0;border-bottom:2px solid #111;padding:6px 0;font-size:20px;font-weight:600;width:100%;background:none}
+#text{flex:1;min-height:260px;resize:none;border:0;padding:0;outline-offset:8px;line-height:1.6;background:none}
+.hint{margin:0;font-size:14px;color:#555}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+
+.show{background:#111;color:#fff;display:flex;flex-direction:column;padding:20px 24px;gap:16px;color-scheme:dark}
+#home{flex:1;min-height:340px;display:flex;border:1px solid #444;border-radius:10px;overflow:hidden}
+#away{margin:auto;text-align:center;padding:24px;max-width:36em}
+.show button{background:#222;border-color:#555}.show button:hover{background:#333}
+.show #float{background:#d3221b;border-color:#d3221b;font-weight:600;min-height:52px;font-size:17px;width:100%}
+.show #float:hover{background:#b81a14}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.set label{display:flex;flex-direction:column;font-size:15px}
+.set .check{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+.set input[type=range]{width:100%;height:32px;accent-color:#ff4b43}
+.set input[type=checkbox]{width:20px;height:20px;accent-color:#ff4b43;flex:none}
+.set input[type=number]{width:100%;min-height:44px;padding:0 10px;border:1px solid #555;border-radius:8px;background:#222}
+.show .hint{color:#bbb}.show strong{color:#fff}
+
+/* El escenario entero viaja a la ventana flotante */
+.stage{flex:1;display:flex;flex-direction:column;background:#000;color:#fff;height:100%;width:100%;position:relative;user-select:none}
+.view{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+.mark{position:absolute;left:0;top:22%;z-index:2;border:9px solid transparent;border-left:14px solid #ff4b43;transform:translateY(-50%)}
+.roll{position:absolute;left:0;right:0;top:22%;margin:0 auto;padding:0 28px;font-weight:600;line-height:1.35;will-change:transform}
+.roll p{margin:0 0 .55em;overflow-wrap:anywhere}
+.roll .h{color:#8fc7ff}.roll i{color:#aaa;font-weight:400}
+.roll .said{color:#888}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:700;background:#000c;z-index:3}
+.msg{padding:6px 12px;font-size:14px;background:#5c1512;color:#fff}
+.bar{height:3px;background:#333}.bar div{height:100%;width:0;background:#ff4b43}
+.ctl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;background:#111}
+.ctl button{min-height:36px;min-width:38px;padding:0 9px;background:#222;border:1px solid #444;border-radius:6px;color:#fff;font-size:14px}
+.ctl button:hover{background:#383838}
+.ctl .play{background:#fff;color:#000;font-weight:600;min-width:92px}.ctl .play:hover{background:#ddd}
+.ctl output{margin-left:auto;padding:0 6px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #666;border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9}
+.toast button{background:#fff;color:#111}
+@media(min-width:861px){.app{min-height:100vh}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.show{order:-1}#home{height:380px;flex:none}}
+@media(max-width:480px){.write,.show{padding:16px}.set{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="write" aria-label="Guion">
+    <h1>Teleprompter</h1>
+    <div class="row">
+      <select id="docs" aria-label="Guiones guardados"></select>
+      <button id="add">Nuevo</button>
+      <label class="file">Abrir .txt<input id="file" type="file" accept=".txt,.md,text/plain"></label>
+      <button id="del">Borrar</button>
+    </div>
+    <input id="title" aria-label="Título del guion" placeholder="Título del guion">
+    <textarea id="text" aria-label="Texto del guion" placeholder="Pega o escribe aquí lo que vas a decir"></textarea>
+    <p class="hint"><span id="words"></span>. Empieza una línea con # para marcar una sección. Lo que pongas entre [corchetes] sale en gris como nota para ti. Se guarda solo en este navegador.</p>
+  </section>
+
+  <section class="show" aria-label="Teleprompter">
+    <button id="float">Abrir ventana flotante</button>
+    <div id="home">
+      <div id="away" hidden><p>El teleprompter está en la ventana flotante. Arrástrala arriba, justo debajo de tu cámara.</p><button id="back">Traerlo de vuelta</button></div>
+      <div class="stage" id="stage">
+        <div class="view"><div class="mark"></div><div class="roll"></div><div class="count" hidden></div></div>
+        <div class="msg" role="status" hidden></div>
+        <div class="bar"><div></div></div>
+        <div class="ctl">
+          <button class="play" data-do="play">Iniciar</button>
+          <button data-do="reset" title="Volver al inicio (R)">Inicio</button>
+          <button data-do="prev" title="Párrafo anterior (←)" aria-label="Párrafo anterior">↑</button>
+          <button data-do="next" title="Párrafo siguiente (→)" aria-label="Párrafo siguiente">↓</button>
+          <button data-do="slow" title="Más lento (↓)" aria-label="Más lento">−</button>
+          <button data-do="fast" title="Más rápido (↑)" aria-label="Más rápido">+</button>
+          <button data-do="small" title="Letra más pequeña" aria-label="Letra más pequeña">A−</button>
+          <button data-do="big" title="Letra más grande" aria-label="Letra más grande">A+</button>
+          <output></output>
+        </div>
+      </div>
+    </div>
+    <div class="set">
+      <label><span>Velocidad: <b id="wpmV"></b> palabras por minuto</span><input id="wpm" type="range" min="60" max="240" step="5"></label>
+      <label><span>Tamaño de letra: <b id="sizeV"></b></span><input id="size" type="range" min="18" max="80" step="2"></label>
+      <label><span>Ancho del texto: <b id="widthV"></b></span><input id="width" type="range" min="300" max="1200" step="20"></label>
+      <label>Duración deseada (minutos)<input id="mins" type="number" min="0.1" step="0.1"></label>
+      <label class="check"><input id="voice" type="checkbox">Avanzar siguiendo mi voz</label>
+      <label class="check"><input id="count" type="checkbox">Cuenta regresiva de 3 segundos</label>
+      <label class="check"><input id="mirror" type="checkbox">Texto en espejo</label>
+      <label><span>Idioma de la voz</span><select id="lang" style="min-height:44px;background:#222;border:1px solid #555;border-radius:8px;padding:0 8px"><option value="es-CO">Español (Colombia)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option><option value="en-US">Inglés</option><option value="pt-BR">Portugués</option></select></label>
+    </div>
+    <p class="hint"><strong>Al presentar, comparte solo una ventana o una pestaña.</strong> Si compartes la pantalla completa, los demás verán el teleprompter.</p>
+    <p class="hint">Teclado: espacio inicia o pausa, ↑ ↓ cambian la velocidad, ← → saltan de párrafo, R vuelve al inicio. Al seguir tu voz, el navegador puede enviar el audio a su servicio de reconocimiento (Google o Microsoft).</p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden><span>Guion borrado</span><button id="undo">Deshacer</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), q = s => stage.querySelector(s);
+const view = q('.view'), roll = q('.roll'), countEl = q('.count'), msg = q('.msg'), fill = q('.bar div'), out = q('output'), playB = q('.play');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const KEY = 'teleprompter-v1';
+const SAMPLE = `# Saludo
+Hola a todos, gracias por conectarse. [mira a la cámara]
+Este es un guion de ejemplo. Bórralo y pega el tuyo.
+
+# Cómo usarlo
+Abre la ventana flotante y arrástrala a la parte de arriba de la pantalla, justo debajo de la cámara.
+Así tus ojos quedan cerca del lente y parece que miras a quien te escucha.
+Lee siempre la línea que señala la flecha roja. Si te adelantas o te atrasas, mueve el texto con la rueda del ratón.
+
+# Cierre
+Antes de tu reunión, haz un ensayo completo y ajusta la velocidad. [pausa]
+Muchas gracias. ¿Tienen alguna pregunta?`;
+
+// ---------- Datos ----------
+let S = { docs: [], cur: '', set: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
+S.set = Object.assign({ wpm: 130, size: 34, width: 640, voice: true, count: true, mirror: false, lang: 'es-CO' }, S.set);
+const newDoc = (title, text) => { const d = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title, text }; S.docs.push(d); S.cur = d.id; return d; };
+if (!S.docs.length) newDoc('Ejemplo', SAMPLE);
+const doc = () => S.docs.find(d => d.id === S.cur) || S.docs[0];
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch { say('No se pudo guardar en este navegador. Guarda una copia de tu texto.'); }
+}
+
+// ---------- Texto ----------
+let words = [], paras = [], y = 0, max = 0, cur = -1;
+const norm = w => w.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
+function render() {
+  words = []; paras = []; roll.textContent = '';
+  for (const line of doc().text.split('\n')) {
+    if (!line.trim()) continue;
+    const p = document.createElement('p'), head = /^\s*#+\s*/.test(line);
+    if (head) p.className = 'h';
+    for (const part of line.replace(/^\s*#+\s*/, '').split(/(\[[^\]]*\])/)) {
+      if (/^\[.*\]$/.test(part)) { const i = document.createElement('i'); i.textContent = part; p.append(i); continue; }
+      for (const t of part.split(/(\s+)/)) {
+        if (!norm(t) || head) { p.append(t); continue; }   // los títulos no se leen en voz alta
+        const s = document.createElement('span'); s.textContent = t; p.append(s);
+        words.push({ el: s, n: norm(t) });
+      }
+    }
+    roll.append(p); paras.push(p);
+  }
+  cur = -1;
+  layout();
+}
+function layout() {
+  const f = max ? y / max : 0, s = S.set;
+  roll.style.fontSize = s.size + 'px';
+  roll.style.maxWidth = s.width + 'px';
+  const line = s.size * 1.35;
+  max = Math.max(0, roll.offsetHeight - line * 1.5);
+  y = f * max;
+  paint();
+}
+const secs = () => words.length / S.set.wpm * 60;
+const clock = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+let elapsed = 0;
+function paint() {
+  const half = S.set.size * 1.35 / 2;
+  roll.style.transform = `translateY(${-y - half}px)` + (S.set.mirror ? ' scaleX(-1)' : '');
+  const f = max ? y / max : 0;
+  fill.style.width = f * 100 + '%';
+  out.textContent = `${clock(elapsed)} · faltan ${clock(secs() * (1 - f))}`;
+}
+function move(v) { y = clamp(v, 0, max); target = null; syncWord(); paint(); }
+
+// ---------- Movimiento ----------
+let playing = false, counting = 0, last = 0, target = null, raf = 0;
+const win = () => stage.ownerDocument.defaultView || window;   // la pestaña oculta no anima; la flotante sí
+function loop(t) {
+  const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t;
+  if (playing) {
+    elapsed += dt;
+    if (S.set.voice) { if (target !== null) y += (target - y) * Math.min(1, dt * 4); }
+    else y += max / Math.max(1, secs()) * dt;
+    if (y >= max) { y = max; if (!S.set.voice) stop(); }
+    paint();
+  }
+  if (playing) raf = win().requestAnimationFrame(loop);
+}
+function label() { playB.textContent = playing || counting ? 'Pausar' : y > 0 ? 'Continuar' : 'Iniciar'; }
+function start() {
+  if (playing || counting || !words.length) return;
+  if (y >= max && max) reset();
+  say('');
+  const go = () => {
+    counting = 0; countEl.hidden = true; playing = true; last = 0;
+    if (S.set.voice) listen();
+    raf = win().requestAnimationFrame(loop); label();
+  };
+  if (!S.set.count) return go();
+  let n = 3; countEl.textContent = n; countEl.hidden = false;
+  counting = setInterval(() => { if (--n) countEl.textContent = n; else { clearInterval(counting); go(); } }, 1000);
+  label();
+}
+function stop() {
+  clearInterval(counting); counting = 0; countEl.hidden = true; playing = false;
+  try { win().cancelAnimationFrame(raf); } catch {}
+  deafen(); label(); paint();
+}
+function reset() { elapsed = 0; move(0); label(); }
+function jump(d) {
+  const tops = paras.map(p => Math.min(max, p.offsetTop));
+  move(d > 0 ? tops.find(t => t > y + 4) ?? max : tops.filter(t => t < y - 4).pop() ?? 0);
+}
+
+// ---------- Voz ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function say(t) { msg.textContent = t; msg.hidden = !t; }
+function syncWord() {   // tras mover a mano, la voz continúa desde la línea marcada
+  const i = words.findIndex(w => w.el.offsetTop + w.el.offsetHeight > y + 4);
+  cur = (i < 0 ? words.length : i) - 1; shade();
+}
+function shade() { words.forEach((w, i) => w.el.classList.toggle('said', S.set.voice && i <= cur)); }
+function hear(text) {
+  const tail = text.split(/\s+/).map(norm).filter(Boolean).slice(-6).reverse();
+  if (!tail.length) return;
+  let best = -1, top = 0;
+  for (let j = Math.max(0, cur - 2); j <= Math.min(words.length - 1, cur + 30); j++) {
+    if (words[j].n !== tail[0]) continue;
+    let hits = 1;
+    for (let k = 1; k < tail.length && j - k >= 0; k++) if (words[j - k].n === tail[k]) hits++;
+    const gap = Math.abs(j - cur);
+    if (hits < 2 && !(gap <= 3 && (tail[0].length > 3 || gap <= 1))) continue;
+    if (gap > 12 && hits < 3) continue;
+    const score = hits - gap * .08;
+    if (best < 0 || score > top) { top = score; best = j; }
+  }
+  if (best > cur) { cur = best; target = Math.min(max, words[Math.min(words.length - 1, cur + 1)].el.offsetTop); shade(); }
+}
+function listen() {
+  deafen();
+  if (!SR) { say('Este navegador no reconoce la voz. Usa Chrome o Edge, o desactiva esa opción.'); return stop(); }
+  const r = rec = new SR(); let fails = 0;
+  r.lang = S.set.lang; r.continuous = true; r.interimResults = true;
+  r.onresult = e => {
+    if (rec !== r) return;
+    fails = 0;
+    let t = ''; for (let i = Math.max(0, e.results.length - 3); i < e.results.length; i++) t += ' ' + e.results[i][0].transcript;
+    hear(t);
+  };
+  r.onerror = e => {
+    if (rec !== r || e.error === 'no-speech' || e.error === 'aborted') return;
+    fails++;
+    const fatal = { 'not-allowed': 'Falta el permiso del micrófono. Actívalo en la barra de direcciones de la pestaña del teleprompter.', 'service-not-allowed': 'El reconocimiento de voz está bloqueado en este navegador.', 'audio-capture': 'No se encontró un micrófono.', 'language-not-supported': 'El navegador no reconoce ese idioma.' }[e.error];
+    if (fatal || fails > 3) { stop(); say(fatal || 'Se perdió el reconocimiento de voz. Revisa tu conexión o desactiva «Avanzar siguiendo mi voz».'); }
+  };
+  r.onend = () => setTimeout(() => { if (rec === r) try { r.start(); } catch {} }, 250);
+  try { r.start(); } catch { stop(); say('No se pudo iniciar el micrófono.'); }
+}
+function deafen() { const r = rec; rec = null; if (r) try { r.abort(); } catch {} }
+
+// ---------- Ventana flotante ----------
+let pip = null;
+async function float() {
+  if (pip) { pip.focus(); return; }
+  let w;
+  try {
+    w = window.documentPictureInPicture
+      ? await documentPictureInPicture.requestWindow({ width: 700, height: 300 })
+      : window.open('', 'teleprompter', 'popup,width=700,height=300');
+  } catch { w = null; }
+  if (!w) return say('El navegador no permitió abrir la ventana. Abre este archivo en Chrome o Edge de escritorio.');
+  stop(); pip = w;
+  w.document.title = 'Teleprompter'; w.document.documentElement.lang = 'es';
+  w.document.head.append(w.document.importNode(document.querySelector('style'), true));
+  w.document.body.append(stage);
+  $('away').hidden = false; $('float').textContent = 'Ventana flotante abierta';
+  w.addEventListener('keydown', keys); w.addEventListener('resize', layout);
+  w.addEventListener('pagehide', home);
+  say(window.documentPictureInPicture ? '' : 'Este navegador no mantiene la ventana encima de las demás. Chrome o Edge sí.');
+  layout();
+}
+function home() {
+  if (!pip) return;
+  stop(); pip = null;
+  $('home').append(stage); $('away').hidden = true; $('float').textContent = 'Abrir ventana flotante';
+  layout();
+}
+$('float').onclick = float;
+$('back').onclick = () => { const w = pip; home(); w?.close(); };
+addEventListener('pagehide', () => pip?.close());
+
+// ---------- Controles ----------
+function set(k, v) {
+  S.set[k] = v;
+  if (k === 'voice' || k === 'lang') { if (playing || counting) stop(); syncWord(); }
+  save(); show(); layout();
+}
+function show() {
+  const s = S.set;
+  for (const k of ['wpm', 'size', 'width', 'lang']) $(k).value = s[k];
+  for (const k of ['voice', 'count', 'mirror']) $(k).checked = s[k];
+  $('wpmV').textContent = s.wpm; $('sizeV').textContent = s.size + ' px'; $('widthV').textContent = s.width + ' px';
+  if (document.activeElement !== $('mins')) $('mins').value = (secs() / 60).toFixed(1);
+  $('words').textContent = words.length === 1 ? '1 palabra' : words.length + ' palabras';
+}
+for (const k of ['wpm', 'size', 'width']) $(k).oninput = e => set(k, +e.target.value);
+for (const k of ['voice', 'count', 'mirror']) $(k).onchange = e => set(k, e.target.checked);
+$('lang').onchange = e => set('lang', e.target.value);
+$('mins').onchange = e => { const m = +e.target.value; if (m > 0 && words.length) set('wpm', clamp(Math.round(words.length / m), 60, 240)); e.target.value = (secs() / 60).toFixed(1); };
+
+const act = {
+  play: () => playing || counting ? stop() : start(), reset, prev: () => jump(-1), next: () => jump(1),
+  slow: () => set('wpm', clamp(S.set.wpm - 5, 60, 240)), fast: () => set('wpm', clamp(S.set.wpm + 5, 60, 240)),
+  small: () => set('size', clamp(S.set.size - 2, 18, 80)), big: () => set('size', clamp(S.set.size + 2, 18, 80))
+};
+stage.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  act[b.dataset.do](); if (e.detail) b.blur();   // que la barra espaciadora siga siendo iniciar/pausar
+});
+function keys(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
+  if (e.key === ' ' && e.target.closest?.('button,label')) return;
+  const a = { ' ': 'play', ArrowUp: 'fast', ArrowDown: 'slow', ArrowLeft: 'prev', ArrowRight: 'next', r: 'reset', R: 'reset' }[e.key];
+  if (a) { e.preventDefault(); act[a](); }
+}
+addEventListener('keydown', keys); addEventListener('resize', layout);
+view.addEventListener('wheel', e => { e.preventDefault(); move(y + e.deltaY * (e.deltaMode ? 30 : .5)); }, { passive: false });
+let drag = null;
+view.addEventListener('pointerdown', e => { drag = { p: e.clientY, y }; view.setPointerCapture(e.pointerId); });
+view.addEventListener('pointermove', e => { if (drag) move(drag.y + drag.p - e.clientY); });
+for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => drag = null);
+
+// ---------- Guiones ----------
+function list() {
+  $('docs').replaceChildren(...S.docs.map(d => new Option(d.title || 'Sin título', d.id, false, d.id === S.cur)));
+}
+function open() {
+  stop(); S.cur = doc().id; $('title').value = doc().title; $('text').value = doc().text;
+  list(); y = 0; elapsed = 0; render(); show(); label(); save();
+}
+$('docs').onchange = e => { S.cur = e.target.value; open(); };
+$('title').oninput = e => { doc().title = e.target.value; list(); save(); };
+$('text').oninput = e => { doc().text = e.target.value; render(); syncWord(); show(); save(); };
+$('add').onclick = () => { newDoc('Nuevo guion', ''); open(); $('text').focus(); };
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const b = await f.arrayBuffer(); let t;
+  try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); }
+  newDoc(f.name.replace(/\.\w+$/, ''), t.replace(/\r\n?/g, '\n')); open();
+};
+let gone = null, tt = 0;
+$('del').onclick = () => {
+  const i = S.docs.indexOf(doc()); gone = { d: S.docs[i], i }; S.docs.splice(i, 1);
+  if (S.docs.length) S.cur = S.docs[Math.max(0, i - 1)].id; else newDoc('Nuevo guion', '');
+  open(); $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 8000);
+};
+$('undo').onclick = () => { S.docs.splice(gone.i, 0, gone.d); S.cur = gone.d.id; $('toast').hidden = true; open(); };
+open();
+}
+</script>
+</body>
+</html>
